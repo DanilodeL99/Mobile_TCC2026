@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'cores.dart';
+import 'dados.dart';
+import 'telas/hub_principal.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await carregarDados();
   runApp(const MeuApp());
 }
 
@@ -11,70 +16,21 @@ class MeuApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Hub App',
+      title: 'Skimming',
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.deepPurple,
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: Cores.fundo,
+        colorSchemeSeed: Cores.acento,
+        // Barra de baixo sem a "pílula" padrão do Material
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: const Color(0xFF0B0D11),
+          indicatorColor: Cores.acento.withValues(alpha: 0.18),
+          indicatorShape: const RoundedRectangleBorder(),
+          labelTextStyle: WidgetStatePropertyAll(Fontes.tecnico(11)),
+        ),
       ),
       home: const HubPrincipal(),
-    );
-  }
-}
-
-class HubPrincipal extends StatefulWidget {
-  const HubPrincipal({super.key});
-
-  @override
-  State<HubPrincipal> createState() => _HubPrincipalState();
-}
-
-class _HubPrincipalState extends State<HubPrincipal> {
- 
-  int _abaSelecionada = 0;
-
- 
-  final List<Widget> _paginas = [
-    const Center(child: Text('Página Inicial', style: TextStyle(fontSize: 24))),
-    const Center(child: Text('Página de teste', style: TextStyle(fontSize: 24))),
-    const Center(child: Text('Página de teste', style: TextStyle(fontSize: 24))),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Breno Maligno'),
-        centerTitle: true,
-      ),
-     
-      body: _paginas[_abaSelecionada],
-      
-    
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _abaSelecionada,
-        onDestinationSelected: (int index) {
-          setState(() {
-            _abaSelecionada = index;
-          });
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Início',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'teste',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'teste',
-          ),
-        ],
-      ),
     );
   }
 }
