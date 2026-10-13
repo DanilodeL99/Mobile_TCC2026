@@ -17,8 +17,11 @@ class CardMembro extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 190,
-      margin: const EdgeInsets.only(right: 12),
-      color: Cores.superficie,
+      margin: const EdgeInsets.only(right: 14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE9EAF0),
+        border: Border.all(color: Cores.tinta, width: 2),
+      ),
       child: Stack(
         children: [
           // FOTO DO INTEGRANTE
@@ -30,14 +33,13 @@ class CardMembro extends StatelessWidget {
                         size: 72, color: Cores.linhaForte),
                   ),
           ),
-          // faixa com nome e cargo por cima da foto
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
             child: Container(
               padding: const EdgeInsets.all(12),
-              color: const Color(0xCC000000),
+              color: Cores.tinta,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -46,12 +48,12 @@ class CardMembro extends StatelessWidget {
                     nome,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Fontes.titulo(18),
+                    style: Fontes.titulo(18, cor: Colors.white),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     cargo.toUpperCase(),
-                    style: Fontes.tecnico(11, cor: Cores.destaque),
+                    style: Fontes.tecnico(11, cor: Cores.acento),
                   ),
                 ],
               ),
