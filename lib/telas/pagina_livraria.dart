@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../cores.dart';
 import '../dados.dart';
 import '../widgets/livraria_widgets.dart';
 import '../widgets/menu_lateral.dart';
@@ -7,51 +8,51 @@ import '../widgets/menu_perfil.dart';
 class PaginaLivraria extends StatelessWidget {
   const PaginaLivraria({super.key});
 
+  // Logo da Legítimo (se a imagem não for encontrada, mostra o nome)
+  Widget _logo(dynamic livraria) {
+    final nome = Text(
+      livraria['nome'],
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: Colors.white,
+      ),
+    );
+    if (livraria['logo'] == null) return nome;
+    return Image.asset(
+      livraria['logo'],
+      height: 36,
+      fit: BoxFit.contain,
+      errorBuilder: (context, erro, pilha) => nome,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final livraria = dados['livraria'];
 
-    // Theme claro só para esta tela (as outras são escuras)
     return Theme(
-      data: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.light,
-        colorSchemeSeed: Colors.orange,
-      ),
+      data: temaLivraria(),
       child: Scaffold(
         backgroundColor: const Color(0xFFEAEDED),
-
-        // Com o drawer, o botão hambúrguer aparece sozinho no AppBar
         drawer: const MenuLateral(),
 
-        // ----- BARRA DE CIMA: menu, logo, carrinho, perfil + busca -----
+        // ----- BARRA DE CIMA -----
         appBar: AppBar(
-          backgroundColor: const Color(0xFF131A22),
+          backgroundColor: Cores.legitimo,
           foregroundColor: Colors.white,
           surfaceTintColor: Colors.transparent,
-          title: Row(
-            children: [
-              livraria['logo'] != null
-                  ? Image.asset(livraria['logo'], height: 28)
-                  : const Icon(Icons.menu_book, color: Color(0xFFFF9900)),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  livraria['nome'],
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1,
-                  ),
-                ),
-              ),
-            ],
+          centerTitle: false,
+          title: Align(
+            alignment: Alignment.centerLeft,
+            child: _logo(livraria),
           ),
           actions: [
             IconButton(
               onPressed: () {},
               icon: const Badge(
+                backgroundColor: Colors.white,
+                textColor: Cores.legitimo,
                 label: Text('2'),
                 child: Icon(Icons.shopping_cart_outlined),
               ),
@@ -64,8 +65,8 @@ class PaginaLivraria extends StatelessWidget {
                 // CircleAvatar(radius: 16, backgroundImage: AssetImage('assets/imagens/perfil.png'))
                 child: CircleAvatar(
                   radius: 16,
-                  backgroundColor: Color(0xFFFF9900),
-                  child: Icon(Icons.person, color: Colors.white, size: 20),
+                  backgroundColor: Colors.white,
+                  child: Icon(Icons.person, color: Cores.legitimo, size: 20),
                 ),
               ),
             ),
@@ -97,7 +98,7 @@ class PaginaLivraria extends StatelessWidget {
           children: [
             // Linha de entrega
             Container(
-              color: const Color(0xFF232F3E),
+              color: Cores.legitimoEscuro,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Row(
                 children: [
@@ -136,32 +137,30 @@ class PaginaLivraria extends StatelessWidget {
               margin: const EdgeInsets.all(12),
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: const Color(0xFF232F3E),
+                color: Cores.legitimo,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: livraria['banner'] != null
                   ? Image.asset(livraria['banner'], fit: BoxFit.cover)
-                  : const Center(
+                  : Center(
                       child: Text(
-                        'BANNER PROMOCIONAL',
-                        style: TextStyle(
+                        livraria['slogan'],
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
-                          letterSpacing: 2,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
             ),
 
-            // Mais vendidos
             const TituloLivraria(texto: 'Mais vendidos'),
             ListaHorizontalLivros(livros: livraria['maisVendidos']),
 
-            // E-books
             const TituloLivraria(texto: 'E-books para você'),
             ListaHorizontalLivros(livros: livraria['ebooks']),
 
-            // Recomendados (grade)
             const TituloLivraria(texto: 'Recomendados'),
             GridView.count(
               crossAxisCount: 2,
@@ -172,14 +171,7 @@ class PaginaLivraria extends StatelessWidget {
               crossAxisSpacing: 12,
               childAspectRatio: 0.58,
               children: [
-                for (var l in livraria['recomendados'])
-                  CardLivro(
-                    titulo: l['titulo'],
-                    autor: l['autor'],
-                    preco: l['preco'],
-                    nota: l['nota'],
-                    caminhoCapa: l['capa'],
-                  ),
+                for (var l in livraria['recomendados']) CardLivro(livro: l),
               ],
             ),
             const SizedBox(height: 24),
