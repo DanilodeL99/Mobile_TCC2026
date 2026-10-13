@@ -13,23 +13,25 @@ class HubPrincipal extends StatefulWidget {
 class _HubPrincipalState extends State<HubPrincipal> {
   int _aba = 0;
 
-  final List<Widget> _paginas = const [
-    PaginaEmpresa(),
-    PaginaSkimming(),
-    PaginaLivraria(),
-  ];
+  void _irParaAba(int indice) {
+    setState(() {
+      _aba = indice;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> paginas = [
+      PaginaEmpresa(irParaAba: _irParaAba),
+      const PaginaSkimming(),
+      const PaginaLivraria(),
+    ];
+
     return Scaffold(
-      body: _paginas[_aba],
+      body: paginas[_aba],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _aba,
-        onDestinationSelected: (int index) {
-          setState(() {
-            _aba = index;
-          });
-        },
+        onDestinationSelected: _irParaAba,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.business_outlined),

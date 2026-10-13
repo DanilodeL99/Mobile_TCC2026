@@ -16,17 +16,22 @@ class MeuApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Skimming',
+      title: 'Iperene',
       theme: ThemeData(
         useMaterial3: true,
-        brightness: Brightness.dark,
+        brightness: Brightness.light,
         scaffoldBackgroundColor: Cores.fundo,
         colorSchemeSeed: Cores.acento,
-        // Barra de baixo sem a "pílula" padrão do Material
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: const Color(0xFF0B0D11),
-          indicatorColor: Cores.acento.withValues(alpha: 0.18),
+          backgroundColor: Colors.white,
+          indicatorColor: Cores.acento.withValues(alpha: 0.15),
           indicatorShape: const RoundedRectangleBorder(),
+          iconTheme: WidgetStateProperty.resolveWith((estados) {
+            if (estados.contains(WidgetState.selected)) {
+              return const IconThemeData(color: Cores.acento);
+            }
+            return const IconThemeData(color: Cores.textoSuave);
+          }),
           labelTextStyle: WidgetStatePropertyAll(Fontes.tecnico(11)),
         ),
       ),

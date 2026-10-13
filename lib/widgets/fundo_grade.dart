@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Fundo com grade fina, fica parado enquanto a página rola
 class FundoGrade extends StatelessWidget {
   final Widget child;
   const FundoGrade({super.key, required this.child});
@@ -15,7 +14,7 @@ class _GradePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final caneta = Paint()
-      ..color = const Color(0x0DFFFFFF)
+      ..color = const Color(0x14000000)
       ..strokeWidth = 1;
 
     for (double x = 0; x < size.width; x += 32) {
