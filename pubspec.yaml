@@ -11,6 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   google_fonts: ^8.2.1
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:
@@ -22,3 +23,4 @@ flutter:
   assets:
     - assets/dados/dados.json
     - assets/imagens/
+    - assets/videos/

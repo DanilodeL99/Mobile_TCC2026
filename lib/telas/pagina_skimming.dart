@@ -3,10 +3,8 @@ import '../cores.dart';
 import '../dados.dart';
 import '../widgets/fundo_grade.dart';
 import '../widgets/moldura_hud.dart';
-import '../widgets/caixa_imagem.dart';
 import '../widgets/titulo_secao.dart';
-import '../widgets/card_personagem.dart';
-import '../widgets/item_fase.dart';
+
 
 class PaginaSkimming extends StatelessWidget {
   const PaginaSkimming({super.key});

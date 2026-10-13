@@ -1,21 +1,31 @@
-
-
 {
   "empresa": {
-    "meta": "EST. 2026",
-  "citacao": "inserir texto kk",
-    "nome": "inserir texto kk",
-    "slogan": "inserir texto kk",
-    "logo": null,
-    "quemSomos": "inserir texto kk",
-    "objetivos": [
-      { "icone": "flag", "titulo": "Missão", "texto": "inserir texto kk" },
-      { "icone": "visao", "titulo": "Visão", "texto": "inserir texto kk" },
-      { "icone": "valores", "titulo": "Valores", "texto": "inserir texto kk" }
-    ],
+    "nome": "IPERENE",
+    "slogan": "Inserir texto kk",
+    "logo": "assets/imagens/iperene_logo.png",
+    "quemSomos": "Inserir texto kk",
+    "citacao": "Inseir texto kk",
+    "mascote": {
+      "nome": "Inserir texto kk",
+      "funcao": "Mascote oficial",
+      "descricao": "Inserir texto kk",
+      "imagem": null
+    },
     "projetos": [
-      { "icone": "loja", "titulo": "Livraria digital", "texto": "inserir texto kk" },
-      { "icone": "jogo", "titulo": "Skimming", "texto": "inserir texto kk" }
+      {
+        "titulo": "Livraria digital",
+        "texto": "Inserir texto kk",
+        "imagem": null,
+        "botao": "Abrir livraria",
+        "aba": 2
+      },
+      {
+        "titulo": "Skimming",
+        "texto": "Inserir texto kk",
+        "imagem": null,
+        "botao": "Conhecer o jogo",
+        "aba": 1
+      }
     ],
     "equipe": [
       { "nome": "Breno Henrique da Silva Souza", "cargo": "Maligno", "foto": null },
@@ -24,36 +34,37 @@
       { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Skrillex", "foto": null },
       { "nome": "Laura Vargas Piedemonte", "cargo": "Skimming legal wooow", "foto": null }
     ],
-    "rodape": "© 2026 Nome da Empresa"
+    "rodape": "© 2026 Iperene"
   },
 
   "skimming": {
-    "capa": null,
     "titulo": "SKIMMING",
-    "genero": "GÊNERO · alguma coisa",
-    "trailerCapa": null,
-    "lore": "inserir texto kk",
+    "genero": "GÊNERO · PLATAFORMA",
+    "capa": null,
+    "trailer": "assets/videos/trailer.mp4",
+    "lore": "Inserir texto kk",
     "personagens": [
-      { "grupo": "Grupo A", "nome": "Personagem 1", "imagem": null },
-      { "grupo": "Grupo B", "nome": "Personagem 2", "imagem": null },
-      { "grupo": "Grupo C", "nome": "Personagem 3", "imagem": null },
-      { "grupo": "Grupo D", "nome": "Personagem 4", "imagem": null }
+      { "nome": "Personagem 1", "grupo": "Grupo A", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null },
+      { "nome": "Personagem 2", "grupo": "Grupo B", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null },
+      { "nome": "Personagem 3", "grupo": "Grupo C", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null },
+      { "nome": "Personagem 4", "grupo": "Grupo D", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null }
     ],
     "fases": [
-      { "titulo": "Fase 1 ", "texto": " inserir texto kk." },
-      { "titulo": "Fase 2 ", "texto": "inserir texto kk" },
-      { "titulo": "Fase 3 ", "texto": "inserir texto kk" }
+      { "titulo": "Fase 1 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },
+      { "titulo": "Fase 2 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },
+      { "titulo": "Fase 3 - Nome da fase", "texto": "Inserir texto kk", "imagem": null }
     ],
     "features": [
-      { "icone": "livro", "titulo": "Feature 1", "texto": "inserir texto kk" },
-      { "icone": "trofeu", "titulo": "Feature 2", "texto": "inserir texto kk" },
-      { "icone": "grupo", "titulo": "Feature 3", "texto": "inserir texto kk" }
+      { "titulo": "Feature 1", "texto": "Inserir texto kk", "imagem": null },
+      { "titulo": "Feature 2", "texto": "Inserir texto kk", "imagem": null },
+      { "titulo": "Feature 3", "texto": "Inserir texto kk", "imagem": null }
     ]
   },
 
   "livraria": {
     "nome": "Legítimo",
-    "logo": null,
+    "slogan": "Onde cada página encontra seu leitor.",
+    "logo": "assets/imagens/legitimo_logo.png",
     "entrega": "Enviar para Seu Nome - 00000-000",
     "banner": null,
     "categorias": ["Todos", "Livros", "E-books", "Audiolivros", "Mais vendidos", "Lançamentos"],
@@ -74,7 +85,21 @@
       { "titulo": "livro 6", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
       { "titulo": "livro 7", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
       { "titulo": "livro 8", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null }
-    ]
+    ],
+    "compra": {
+      "avaliacoes": "000 avaliações",
+      "parcelas": "ou em até 12x sem juros",
+      "frete": "Frete GRÁTIS",
+      "prazo": "Chegará em até X dias úteis",
+      "vendedor": "Legítimo",
+      "devolucao": "Devolução grátis em até 30 dias",
+      "descricao": "Descrição do livro aqui. Cada livro pode ter o seu próprio campo descricao no JSON; se não tiver, aparece este texto.",
+      "ficha": [
+        { "campo": "Editora", "valor": "Nome da editora" },
+        { "campo": "Idioma", "valor": "Português" },
+        { "campo": "Páginas", "valor": "000" },
+        { "campo": "ISBN", "valor": "000-00-0000-000-0" }
+      ]
+    }
   }
 }
-
