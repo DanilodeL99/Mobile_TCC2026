@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../cores.dart';
 
 // Menu hambúrguer da livraria (só visual)
 class MenuLateral extends StatelessWidget {
@@ -11,7 +12,7 @@ class MenuLateral extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           const DrawerHeader(
-            decoration: BoxDecoration(color: Color(0xFF232F3E)),
+            decoration: BoxDecoration(color: Cores.legitimoEscuro),
             child: Text(
               'Olá, faça seu login',
               style: TextStyle(color: Colors.white, fontSize: 20),

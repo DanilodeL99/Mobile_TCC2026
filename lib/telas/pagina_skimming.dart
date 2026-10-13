@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados.dart';
 import '../widgets/fundo_grade.dart';
-import '../widgets/moldura_hud.dart';
+import '../widgets/fundo_listras.dart';
 import '../widgets/titulo_secao.dart';
-
+import '../widgets/player_trailer.dart';
+import '../widgets/secao_personagens.dart';
+import '../widgets/carrossel_fases.dart';
+import '../widgets/carrossel_features.dart';
 
 class PaginaSkimming extends StatelessWidget {
   const PaginaSkimming({super.key});
@@ -12,33 +15,30 @@ class PaginaSkimming extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final skimming = dados['skimming'];
-    final personagens = skimming['personagens'];
-    final fases = skimming['fases'];
 
     return FundoGrade(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          // ----- TOPO COM ARTE DE FUNDO -----
+          // ----- TOPO: arte do jogo (ou listras se não tiver capa) -----
           SizedBox(
-            height: 520,
+            height: 480,
             child: Stack(
               children: [
-                // ARTE PRINCIPAL DO JOGO (campo "capa" no JSON)
                 Positioned.fill(
                   child: skimming['capa'] != null
                       ? Image.asset(skimming['capa'], fit: BoxFit.cover)
-                      : Container(color: Cores.superficie),
+                      : const FundoListras(),
                 ),
-                // escurece embaixo
+                // esmaece embaixo para combinar com o fundo claro
                 const Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x66000000), Cores.fundo],
-                        stops: [0.3, 1],
+                        colors: [Color(0x00F4F5F8), Cores.fundo],
+                        stops: [0.5, 1],
                       ),
                     ),
                   ),
@@ -50,46 +50,22 @@ class PaginaSkimming extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(skimming['genero'],
-                          style: Fontes.tecnico(13, cor: Cores.destaque)),
-                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        color: Cores.tinta,
+                        child: Text(skimming['genero'],
+                            style: Fontes.tecnico(12, cor: Colors.white)),
+                      ),
+                      const SizedBox(height: 12),
                       Text(
                         skimming['titulo'],
-                        style: Fontes.titulo(72).copyWith(
+                        style: Fontes.titulo(76).copyWith(
                           letterSpacing: 6,
                           shadows: const [
                             Shadow(color: Cores.acento, offset: Offset(4, 4)),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 24),
-                      Row(
-                        children: [
-                          ElevatedButton.icon(
-                            onPressed: () {},
-                            icon: const Icon(Icons.play_arrow),
-                            label: const Text('TRAILER'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Cores.acento,
-                              foregroundColor: Colors.white,
-                              shape: const RoundedRectangleBorder(),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 20, vertical: 14),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          OutlinedButton(
-                            onPressed: () {},
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              side: const BorderSide(color: Cores.linhaForte),
-                              shape: const RoundedRectangleBorder(),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 20, vertical: 14),
-                            ),
-                            child: const Text('LORE'),
-                          ),
-                        ],
                       ),
                     ],
                   ),
@@ -98,34 +74,18 @@ class PaginaSkimming extends StatelessWidget {
             ),
           ),
 
-          // ----- 01 TRAILER -----
+          // ----- 01 TRAILER (vídeo de verdade) -----
           const TituloSecao(numero: '01', titulo: 'Trailer'),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: MolduraHud(
-              espaco: 8,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // CAPA/THUMBNAIL DO TRAILER
-                  CaixaImagem(
-                    altura: 200,
-                    texto: 'Thumbnail do trailer',
-                    caminho: skimming['trailerCapa'],
-                  ),
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      color: const Color(0x99000000),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: Cores.acento, width: 2),
-                    ),
-                    child: const Icon(Icons.play_arrow,
-                        size: 36, color: Colors.white),
-                  ),
+            padding: const EdgeInsets.fromLTRB(20, 0, 28, 0),
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: Cores.tinta, width: 2),
+                boxShadow: const [
+                  BoxShadow(color: Cores.tinta, offset: Offset(8, 8)),
                 ],
               ),
+              child: PlayerTrailer(caminho: skimming['trailer']),
             ),
           ),
 
@@ -143,71 +103,18 @@ class PaginaSkimming extends StatelessWidget {
             ),
           ),
 
-          // ----- 03 PERSONAGENS -----
+          // ----- 03 PERSONAGENS (estilo Nikke) -----
           const TituloSecao(numero: '03', titulo: 'Personagens'),
-          SizedBox(
-            height: 340,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(left: 20),
-              children: [
-                for (var i = 0; i < personagens.length; i++)
-                  CardPersonagem(
-                    numero: (i + 1).toString().padLeft(2, '0'),
-                    grupo: personagens[i]['grupo'],
-                    nome: personagens[i]['nome'],
-                    caminhoImagem: personagens[i]['imagem'],
-                  ),
-              ],
-            ),
-          ),
+          SecaoPersonagens(personagens: skimming['personagens']),
 
-          // ----- 04 FASES (linha do tempo) -----
+          // ----- 04 FASES (carrossel) -----
           const TituloSecao(numero: '04', titulo: 'Fases'),
-          for (var i = 0; i < fases.length; i++)
-            ItemFase(
-              titulo: fases[i]['titulo'],
-              texto: fases[i]['texto'],
-              ultimo: i == fases.length - 1,
-            ),
+          CarrosselFases(fases: skimming['fases']),
 
-          // ----- 05 FEATURES -----
+          // ----- 05 FEATURES (carrossel com destaque no centro) -----
           const TituloSecao(numero: '05', titulo: 'Features'),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 16,
-            childAspectRatio: 0.85,
-            children: [
-              for (var f in skimming['features'])
-                MolduraHud(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(iconeDoNome(f['icone']),
-                          size: 30, color: Cores.acento),
-                      const SizedBox(height: 10),
-                      Text(f['titulo'].toUpperCase(),
-                          style: Fontes.titulo(18)),
-                      const SizedBox(height: 6),
-                      Text(
-                        f['texto'],
-                        maxLines: 4,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Cores.textoSuave,
-                          fontSize: 13,
-                          height: 1.4,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
+          CarrosselFeatures(features: skimming['features']),
+
           const SizedBox(height: 48),
         ],
       ),
