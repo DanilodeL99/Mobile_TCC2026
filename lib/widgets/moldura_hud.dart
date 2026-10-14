@@ -5,22 +5,32 @@ import '../cores.dart';
 class MolduraHud extends StatelessWidget {
   final Widget child;
   final double espaco;
-  const MolduraHud({super.key, required this.child, this.espaco = 14});
+  final Color cor;
+
+  const MolduraHud({
+    super.key,
+    required this.child,
+    this.espaco = 14,
+    this.cor = Cores.acento,
+  });
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      foregroundPainter: _CantosPainter(),
+      foregroundPainter: _CantosPainter(cor),
       child: Padding(padding: EdgeInsets.all(espaco), child: child),
     );
   }
 }
 
 class _CantosPainter extends CustomPainter {
+  final Color cor;
+  _CantosPainter(this.cor);
+
   @override
   void paint(Canvas canvas, Size size) {
     final caneta = Paint()
-      ..color = Cores.acento
+      ..color = cor
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
     const t = 14.0;
@@ -38,5 +48,6 @@ class _CantosPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CantosPainter oldDelegate) =>
+      oldDelegate.cor != cor;
 }

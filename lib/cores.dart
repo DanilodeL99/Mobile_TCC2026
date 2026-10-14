@@ -29,6 +29,16 @@ class Fontes {
     );
   }
 
+    // Fonte condensada (nome gigante e caixa de nome, como na Nikke)
+  static TextStyle condensada(double tamanho, {Color cor = Cores.tinta}) {
+    return GoogleFonts.oswald(
+      fontSize: tamanho,
+      fontWeight: FontWeight.w700,
+      color: cor,
+      height: 1,
+    );
+  }
+
   static TextStyle tecnico(double tamanho, {Color cor = Cores.textoSuave}) {
     return GoogleFonts.shareTechMono(
       fontSize: tamanho,
@@ -38,6 +48,8 @@ class Fontes {
   }
 }
 
+
+
 // Tema da Livraria e da tela de compra (vermelho da Legítimo)
 ThemeData temaLivraria() {
   return ThemeData(
@@ -46,3 +58,4 @@ ThemeData temaLivraria() {
     colorSchemeSeed: Cores.legitimo,
   );
 }
+

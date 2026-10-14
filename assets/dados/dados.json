@@ -9,13 +9,13 @@
       "nome": "Inserir texto kk",
       "funcao": "Mascote oficial",
       "descricao": "Inserir texto kk",
-      "imagem": null
+      "imagem": "assets/imagens/mascote.png"
     },
     "projetos": [
       {
         "titulo": "Livraria digital",
         "texto": "Inserir texto kk",
-        "imagem": null,
+        "imagem": "assets/imagens/legitimo_logo.png",
         "botao": "Abrir livraria",
         "aba": 2
       },
@@ -88,12 +88,12 @@
     ],
     "compra": {
       "avaliacoes": "000 avaliações",
-      "parcelas": "ou em até 12x sem juros",
-      "frete": "Frete GRÁTIS",
-      "prazo": "Chegará em até X dias úteis",
+      "parcelas": "ou em até 12x COM juros",
+      "frete": "Frete DEPENDE do fim de mundo",
+      "prazo": "Chegará em até algum dia ae",
       "vendedor": "Legítimo",
-      "devolucao": "Devolução grátis em até 30 dias",
-      "descricao": "Descrição do livro aqui. Cada livro pode ter o seu próprio campo descricao no JSON; se não tiver, aparece este texto.",
+      "devolucao": "Devolução grátis em até algum dia ae",
+      "descricao": "Descrição sabida dms slk parça",
       "ficha": [
         { "campo": "Editora", "valor": "Nome da editora" },
         { "campo": "Idioma", "valor": "Português" },
