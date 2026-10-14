@@ -32,7 +32,7 @@
       { "nome": "Danilo de Lima Sant'ana Campos", "cargo": "Vagabundo", "foto": null },
       { "nome": "Jão LUCCAS", "cargo": "de férias", "foto": null },
       { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Skrillex", "foto": null },
-      { "nome": "Laura Vargas Piedemonte", "cargo": "Skimming legal wooow", "foto": null }
+      { "nome": "Laura Vargas Piedemonte", "cargo": "Skimming legal wooow", "foto": "assets/imagens/laura.png" }
     ],
     "rodape": "© 2026 Iperene"
   },
@@ -44,7 +44,7 @@
     "trailer": "assets/videos/trailer.mp4",
     "lore": "Inserir texto kk",
     "personagens": [
-  { "nome": "Personagem 1", "descricao": "sei la pae 1.", "imagem": null, "miniatura": null },
+  { "nome": "Saber", "descricao": "sei la pae 1.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
   { "nome": "Personagem 2", "descricao": "sei la pae 2.", "imagem": null, "miniatura": null },
   { "nome": "Personagem 3", "descricao": "sei la pae 3.", "imagem": null, "miniatura": null },
   { "nome": "Personagem 4", "descricao": "sei la pae 4.", "imagem": null, "miniatura": null },

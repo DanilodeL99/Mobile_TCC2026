@@ -292,8 +292,8 @@ class _SecaoPersonagensState extends State<SecaoPersonagens> {
                               .copyWith(
                             letterSpacing: 2,
                             shadows: const [
-                              Shadow(color: Cores.acento, blurRadius: 10),
-                              Shadow(color: Cores.acento, blurRadius: 4),
+                              Shadow(color: Color.fromARGB(255, 0, 0, 0), blurRadius: 10),
+                              Shadow(color: Color.fromARGB(255, 0, 0, 0), blurRadius: 4),
                             ],
                           ),
                         ),
