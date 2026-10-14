@@ -28,10 +28,10 @@
       }
     ],
     "equipe": [
-      { "nome": "Breno Henrique da Silva Souza", "cargo": "Maligno", "foto": null },
-      { "nome": "Danilo de Lima Sant'ana Campos", "cargo": "Vagabundo", "foto": null },
-      { "nome": "Jão LUCCAS", "cargo": "de férias", "foto": null },
-      { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Skrillex", "foto": null },
+      { "nome": "Breno Henrique da Silva Souza", "cargo": "Maligno", "foto": "assets/imagens/breno.png"  },
+      { "nome": "Danilo de Lima Sant'ana Campos", "cargo": "Vagabundo", "foto": "assets/imagens/DaniloGoatCriadorDOMobile.png"  },
+      { "nome": "Jão LUCCAS", "cargo": "de férias", "foto": "assets/imagens/jaoluccas.png"  },
+      { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Skrillex", "foto": "assets/imagens/HL.png"  },
       { "nome": "Laura Vargas Piedemonte", "cargo": "Skimming legal wooow", "foto": "assets/imagens/laura.png" }
     ],
     "rodape": "© 2026 Iperene"
