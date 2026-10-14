@@ -44,11 +44,15 @@
     "trailer": "assets/videos/trailer.mp4",
     "lore": "Inserir texto kk",
     "personagens": [
-      { "nome": "Personagem 1", "grupo": "Grupo A", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null },
-      { "nome": "Personagem 2", "grupo": "Grupo B", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null },
-      { "nome": "Personagem 3", "grupo": "Grupo C", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null },
-      { "nome": "Personagem 4", "grupo": "Grupo D", "descricao": "Inserir texto kk", "imagem": null, "miniatura": null }
-    ],
+  { "nome": "Personagem 1", "descricao": "sei la pae 1.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 2", "descricao": "sei la pae 2.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 3", "descricao": "sei la pae 3.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 4", "descricao": "sei la pae 4.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 5", "descricao": "sei la pae 5.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 6", "descricao": "sei la pae 6.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 7", "descricao": "sei la pae 7.", "imagem": null, "miniatura": null },
+  { "nome": "Personagem 8", "descricao": "sei la pae 8.", "imagem": null, "miniatura": null }
+],
     "fases": [
       { "titulo": "Fase 1 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },
       { "titulo": "Fase 2 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },

@@ -161,11 +161,11 @@ class _SecaoPersonagensState extends State<SecaoPersonagens> {
               ),
 
               // nome do GRUPO gigante (cortado pelo palco e pela arte)
-              Positioned(
+                            Positioned(
                 left: -4,
                 top: 20,
                 child: Text(
-                  p['grupo'].toString().toUpperCase(),
+                  p['nome'].toString().toUpperCase(),
                   maxLines: 1,
                   softWrap: false,
                   style: Fontes.condensada(170, cor: _cinzaEscuro),
