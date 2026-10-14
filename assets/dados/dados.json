@@ -44,14 +44,14 @@
     "trailer": "assets/videos/trailer.mp4",
     "lore": "Inserir texto kk",
     "personagens": [
-  { "nome": "Saber", "descricao": "sei la pae 1.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Personagem 2", "descricao": "sei la pae 2.", "imagem": null, "miniatura": null },
-  { "nome": "Personagem 3", "descricao": "sei la pae 3.", "imagem": null, "miniatura": null },
-  { "nome": "Personagem 4", "descricao": "sei la pae 4.", "imagem": null, "miniatura": null },
-  { "nome": "Personagem 5", "descricao": "sei la pae 5.", "imagem": null, "miniatura": null },
-  { "nome": "Personagem 6", "descricao": "sei la pae 6.", "imagem": null, "miniatura": null },
-  { "nome": "Personagem 7", "descricao": "sei la pae 7.", "imagem": null, "miniatura": null },
-  { "nome": "Personagem 8", "descricao": "sei la pae 8.", "imagem": null, "miniatura": null }
+  { "nome": "Saber", "descricao": "personagem divertido e hipotético ou shii 👀 1.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 2", "descricao": "personagem divertido e hipotético ou shii 👀 2.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 3", "descricao": "personagem divertido e hipotético ou shii 👀 3.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 4", "descricao": "personagem divertido e hipotético ou shii 👀 4.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 5", "descricao": "personagem divertido e hipotético ou shii 👀 5.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 6", "descricao": "personagem divertido e hipotético ou shii 👀 6.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 7", "descricao": "personagem divertido e hipotético ou shii 👀 7.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "Saber 8", "descricao": "personagem divertido e hipotético ou shii 👀 8.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" }
 ],
     "fases": [
       { "titulo": "Fase 1 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },
