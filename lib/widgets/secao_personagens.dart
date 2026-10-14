@@ -160,8 +160,8 @@ class _SecaoPersonagensState extends State<SecaoPersonagens> {
                 child: CustomPaint(painter: FormaDiagonalPainter()),
               ),
 
-              // nome do GRUPO gigante (cortado pelo palco e pela arte)
-                            Positioned(
+              // nome gigante (cortado pelo palco e pela arte)
+              Positioned(
                 left: -4,
                 top: 20,
                 child: Text(
@@ -187,7 +187,7 @@ class _SecaoPersonagensState extends State<SecaoPersonagens> {
                 ),
               ),
 
-              // etiqueta + caixa do nome + botão de áudio
+              // caixa do nome + botão de áudio
               Positioned(
                 left: 20,
                 bottom: 0,
@@ -196,31 +196,6 @@ class _SecaoPersonagensState extends State<SecaoPersonagens> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // etiqueta da classe
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 24,
-                          height: 24,
-                          color: Cores.acento,
-                          child: const Icon(Icons.my_location,
-                              size: 14, color: Colors.white),
-                        ),
-                        Container(
-                          height: 24,
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          alignment: Alignment.center,
-                          color: _cinzaEscuro,
-                          child: Text(
-                            p['classe'].toString().toUpperCase(),
-                            style: Fontes.condensada(12, cor: Colors.white)
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
                     // caixa do nome
                     Stack(
                       children: [
@@ -288,7 +263,7 @@ class _SecaoPersonagensState extends State<SecaoPersonagens> {
           ),
         ),
 
-        // ================= PAINEL "CHARACTER" =================
+        // ================= PAINEL "PERSONAGENS" =================
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
           child: ClipPath(
