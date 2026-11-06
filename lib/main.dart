@@ -4,6 +4,7 @@ import 'dados.dart';
 import 'telas/hub_principal.dart';
 
 Future<void> main() async {
+  
   WidgetsFlutterBinding.ensureInitialized();
   await carregarDados();
   runApp(const MeuApp());
