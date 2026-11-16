@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "593891771093",
+    "project_id": "mobile-tcc2026",
+    "storage_bucket": "mobile-tcc2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593891771093:android:e2f8a28db472fb9766585c",
+        "android_client_info": {
+          "package_name": "com.example.tcc_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAs9evR6hpRWfW-Wg1_x3ndRMkKLb1xMSw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

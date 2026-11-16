@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados.dart';
+import '../sessao.dart';
 import '../widgets/livraria_widgets.dart';
 import '../widgets/menu_lateral.dart';
 import '../widgets/menu_perfil.dart';
@@ -59,14 +60,28 @@ class PaginaLivraria extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () => abrirMenuPerfil(context),
-              child: const Padding(
-                padding: EdgeInsets.only(left: 4, right: 12),
-                // FOTO DE PERFIL: troque por
-                // CircleAvatar(radius: 16, backgroundImage: AssetImage('assets/imagens/perfil.png'))
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: Colors.white,
-                  child: Icon(Icons.person, color: Cores.legitimo, size: 20),
+              child: Padding(
+                padding: const EdgeInsets.only(left: 4, right: 12),
+                // Mostra a inicial do nome quando a pessoa está logada
+                child: ValueListenableBuilder<Usuario?>(
+                  valueListenable: usuarioLogado,
+                  builder: (context, usuario, _) {
+                    return CircleAvatar(
+                      radius: 16,
+                      backgroundColor: Colors.white,
+                      child: usuario == null
+                          ? const Icon(Icons.person,
+                              color: Cores.legitimo, size: 20)
+                          : Text(
+                              (usuario.nome.isNotEmpty ? usuario.nome[0] : '?')
+                                  .toUpperCase(),
+                              style: const TextStyle(
+                                color: Cores.legitimo,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                    );
+                  },
                 ),
               ),
             ),

@@ -1,11 +1,23 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'cores.dart';
 import 'dados.dart';
+import 'firebase_options.dart'; // criado pelo "flutterfire configure"
+import 'sessao.dart';
 import 'telas/hub_principal.dart';
 
 Future<void> main() async {
-  
   WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    iniciarSessao(); // fica escutando quem entra e sai
+  } catch (erro) {
+    debugPrint('O Firebase não iniciou: $erro');
+  }
+
   await carregarDados();
   runApp(const MeuApp());
 }

@@ -1,10 +1,26 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados.dart';
+import '../sessao.dart';
+import 'tela_login.dart';
 
 class TelaCompra extends StatelessWidget {
   final dynamic livro; // o livro que foi tocado
   const TelaCompra({super.key, required this.livro});
+
+  // Só deixa comprar quem estiver logado
+  bool _estaLogado(BuildContext context) {
+    if (usuarioLogado.value != null) return true;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+          content: Text('Entre na sua conta para continuar a compra.')),
+    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const TelaLogin()),
+    );
+    return false;
+  }
 
   // Linha com ícone + texto (segurança, devolução, vendedor)
   Widget _info(IconData icone, String texto) {
@@ -124,7 +140,10 @@ class TelaCompra extends StatelessWidget {
             SizedBox(
               height: 48,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  if (!_estaLogado(context)) return;
+                  // aqui entra a compra no futuro
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Cores.legitimo,
                   foregroundColor: Colors.white,
@@ -137,7 +156,10 @@ class TelaCompra extends StatelessWidget {
             SizedBox(
               height: 48,
               child: OutlinedButton(
-                onPressed: () {},
+                onPressed: () {
+                  if (!_estaLogado(context)) return;
+                  // aqui entra a compra no futuro
+                },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Cores.legitimo,
                   side: const BorderSide(color: Cores.legitimo),
