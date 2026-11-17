@@ -1,13 +1,42 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados.dart';
+import '../livros_servico.dart';
+import '../modelos/livro.dart';
 import '../sessao.dart';
 import '../widgets/livraria_widgets.dart';
 import '../widgets/menu_lateral.dart';
 import '../widgets/menu_perfil.dart';
+import 'tela_gerenciar_livros.dart';
 
-class PaginaLivraria extends StatelessWidget {
+class PaginaLivraria extends StatefulWidget {
   const PaginaLivraria({super.key});
+
+  @override
+  State<PaginaLivraria> createState() => _PaginaLivrariaState();
+}
+
+class _PaginaLivrariaState extends State<PaginaLivraria> {
+  final _campoBusca = TextEditingController();
+  String _busca = '';
+
+  // criada uma vez só: a lista de livros atualiza sozinha quando muda no Firestore
+  final Stream<List<Livro>> _livros = LivrosServico.ouvir();
+
+  @override
+  void dispose() {
+    _campoBusca.dispose();
+    super.dispose();
+  }
+
+  void _pesquisar(String texto) {
+    setState(() => _busca = texto);
+  }
+
+  void _limparBusca() {
+    _campoBusca.clear();
+    _pesquisar('');
+  }
 
   // Logo da Legítimo (se a imagem não for encontrada, mostra o nome)
   Widget _logo(dynamic livraria) {
@@ -25,6 +54,186 @@ class PaginaLivraria extends StatelessWidget {
       height: 36,
       fit: BoxFit.contain,
       errorBuilder: (context, erro, pilha) => nome,
+    );
+  }
+
+  // Mensagem centralizada (erro, nada encontrado...)
+  Widget _aviso(IconData icone, String texto) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icone, size: 56, color: Colors.grey),
+            const SizedBox(height: 12),
+            Text(texto,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.grey, fontSize: 15)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ---------- RESULTADOS DA PESQUISA ----------
+  Widget _resultados(List<Livro> livros) {
+    final achados = livros.where((l) => l.combinaCom(_busca)).toList();
+
+    if (achados.isEmpty) {
+      return _aviso(Icons.search_off,
+          'Nenhum livro encontrado para "${_busca.trim()}".');
+    }
+
+    return ListView(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+          child: Text(
+            achados.length == 1
+                ? '1 resultado'
+                : '${achados.length} resultados',
+            style: const TextStyle(color: Colors.grey),
+          ),
+        ),
+        for (final livro in achados) ...[
+          ItemResultadoBusca(livro: livro),
+          const Divider(height: 1),
+        ],
+      ],
+    );
+  }
+
+  // ---------- PÁGINA INICIAL ----------
+  Widget _vitrine(List<Livro> livros, dynamic livraria) {
+    final ebooks = livros.where((l) => l.tipo == 'E-book').toList();
+
+    return ListView(
+      children: [
+        // Linha de entrega
+        Container(
+          color: Cores.legitimoEscuro,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            children: [
+              const Icon(Icons.location_on_outlined,
+                  color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                livraria['entrega'],
+                style: const TextStyle(color: Colors.white, fontSize: 13),
+              ),
+            ],
+          ),
+        ),
+
+        // Categorias: tocar em uma faz a pesquisa por ela
+        Container(
+          color: Colors.white,
+          height: 52,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            children: [
+              for (final nome in categoriasLivro)
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                  child: ActionChip(
+                    label: Text(nome),
+                    onPressed: () {
+                      _campoBusca.text = nome;
+                      _pesquisar(nome);
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+
+        // Banner
+        Container(
+          height: 160,
+          margin: const EdgeInsets.all(12),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: Cores.legitimo,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: livraria['banner'] != null
+              ? Image.asset(livraria['banner'], fit: BoxFit.cover)
+              : Center(
+                  child: Text(
+                    livraria['slogan'],
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+        ),
+
+        // Ainda não tem nenhum livro cadastrado
+        if (livros.isEmpty)
+          Container(
+            color: Colors.white,
+            margin: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                const Icon(Icons.library_books_outlined,
+                    size: 56, color: Colors.grey),
+                const SizedBox(height: 12),
+                const Text(
+                  'Ainda não há livros na livraria.',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Cadastre o primeiro livro para ele aparecer aqui.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton.icon(
+                  onPressed: () => abrirGerenciarLivros(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Cores.legitimo,
+                    foregroundColor: Colors.white,
+                  ),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Cadastrar livro'),
+                ),
+              ],
+            ),
+          ),
+
+        // Livros cadastrados
+        if (livros.isNotEmpty) ...[
+          const TituloLivraria(texto: 'Novidades'),
+          ListaHorizontalLivros(livros: livros.take(10).toList()),
+          if (ebooks.isNotEmpty) ...[
+            const TituloLivraria(texto: 'E-books'),
+            ListaHorizontalLivros(livros: ebooks),
+          ],
+          const TituloLivraria(texto: 'Todos os livros'),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 0.62,
+            children: [
+              for (final l in livros) CardLivro(livro: l),
+            ],
+          ),
+        ],
+        const SizedBox(height: 24),
+      ],
     );
   }
 
@@ -49,14 +258,10 @@ class PaginaLivraria extends StatelessWidget {
             child: _logo(livraria),
           ),
           actions: [
+            // CARRINHO: ainda sem lógica
             IconButton(
               onPressed: () {},
-              icon: const Badge(
-                backgroundColor: Colors.white,
-                textColor: Cores.legitimo,
-                label: Text('2'),
-                child: Icon(Icons.shopping_cart_outlined),
-              ),
+              icon: const Icon(Icons.shopping_cart_outlined),
             ),
             GestureDetector(
               onTap: () => abrirMenuPerfil(context),
@@ -86,15 +291,25 @@ class PaginaLivraria extends StatelessWidget {
               ),
             ),
           ],
+
+          // ----- BARRA DE PESQUISA -----
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(60),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
               child: TextField(
+                controller: _campoBusca,
+                onChanged: _pesquisar,
+                textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'Pesquisar livros, e-books...',
+                  hintText: 'Pesquisar título, autor ou categoria...',
                   prefixIcon: const Icon(Icons.search),
-                  suffixIcon: const Icon(Icons.camera_alt_outlined),
+                  suffixIcon: _busca.isEmpty
+                      ? null
+                      : IconButton(
+                          onPressed: _limparBusca,
+                          icon: const Icon(Icons.close),
+                        ),
                   filled: true,
                   fillColor: Colors.white,
                   contentPadding: EdgeInsets.zero,
@@ -109,88 +324,23 @@ class PaginaLivraria extends StatelessWidget {
         ),
 
         // ----- CONTEÚDO -----
-        body: ListView(
-          children: [
-            // Linha de entrega
-            Container(
-              color: Cores.legitimoEscuro,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                children: [
-                  const Icon(Icons.location_on_outlined,
-                      color: Colors.white, size: 18),
-                  const SizedBox(width: 8),
-                  Text(
-                    livraria['entrega'],
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
-                  ),
-                ],
-              ),
-            ),
+        body: StreamBuilder<List<Livro>>(
+          stream: _livros,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return _aviso(
+                  Icons.error_outline, traduzirErroFirestore(snapshot.error!));
+            }
+            if (!snapshot.hasData) {
+              return const Center(
+                child: CircularProgressIndicator(color: Cores.legitimo),
+              );
+            }
 
-            // Categorias
-            Container(
-              color: Colors.white,
-              height: 52,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                children: [
-                  for (var nome in livraria['categorias'])
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 4, vertical: 8),
-                      child: Chip(label: Text(nome)),
-                    ),
-                ],
-              ),
-            ),
-
-            // Banner
-            Container(
-              height: 160,
-              margin: const EdgeInsets.all(12),
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: Cores.legitimo,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: livraria['banner'] != null
-                  ? Image.asset(livraria['banner'], fit: BoxFit.cover)
-                  : Center(
-                      child: Text(
-                        livraria['slogan'],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-            ),
-
-            const TituloLivraria(texto: 'Mais vendidos'),
-            ListaHorizontalLivros(livros: livraria['maisVendidos']),
-
-            const TituloLivraria(texto: 'E-books para você'),
-            ListaHorizontalLivros(livros: livraria['ebooks']),
-
-            const TituloLivraria(texto: 'Recomendados'),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 0.58,
-              children: [
-                for (var l in livraria['recomendados']) CardLivro(livro: l),
-              ],
-            ),
-            const SizedBox(height: 24),
-          ],
+            final livros = snapshot.data!;
+            if (_busca.trim().isNotEmpty) return _resultados(livros);
+            return _vitrine(livros, livraria);
+          },
         ),
       ),
     );

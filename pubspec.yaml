@@ -8,6 +8,7 @@ environment:
   flutter: '>=3.0.0'
 
 dependencies:
+  cloud_firestore: ^7.2.0
   firebase_auth: ^7.0.1
   firebase_core: ^5.1.0
   flutter:

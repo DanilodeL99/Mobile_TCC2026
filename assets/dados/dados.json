@@ -71,19 +71,6 @@
     "logo": "assets/imagens/legitimo_logo.png",
     "entrega": "Enviar para Seu Nome - 00000-000",
     "banner": null,
-    "categorias": ["Todos", "Livros", "E-books", "Audiolivros", "Mais vendidos", "Lançamentos"],
-    "maisVendidos": [
-      { "titulo": " livro 1", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
-      { "titulo": " livro 2", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
-      { "titulo": " livro 3", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
-      { "titulo": " livro 4", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null }
-    ],
-    "ebooks": [
-      { "titulo": "E-book 1", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
-      { "titulo": "E-book 2", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
-      { "titulo": "E-book 3", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
-      { "titulo": "E-book 4", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null }
-    ],
     "recomendados": [
       { "titulo": "livro 5", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
       { "titulo": "livro 6", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null },
@@ -91,19 +78,10 @@
       { "titulo": "livro 8", "autor": "Autor", "preco": "R$ 00,00", "nota": "4,5", "capa": null }
     ],
     "compra": {
-      "avaliacoes": "000 avaliações",
-      "parcelas": "ou em até 12x COM juros",
       "frete": "Frete DEPENDE do fim de mundo",
       "prazo": "Chegará em até algum dia ae",
       "vendedor": "Legítimo",
-      "devolucao": "Devolução grátis em até algum dia ae",
-      "descricao": "Descrição sabida dms slk parça",
-      "ficha": [
-        { "campo": "Editora", "valor": "Nome da editora" },
-        { "campo": "Idioma", "valor": "Português" },
-        { "campo": "Páginas", "valor": "000" },
-        { "campo": "ISBN", "valor": "000-00-0000-000-0" }
-      ]
+      "devolucao": "Devolução grátis em até algum dia ae"
     }
   }
 }

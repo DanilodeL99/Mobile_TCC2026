@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados.dart';
+import '../modelos/livro.dart';
 import '../sessao.dart';
+import '../widgets/capa_livro.dart';
 import 'tela_login.dart';
 
 class TelaCompra extends StatelessWidget {
-  final dynamic livro; // o livro que foi tocado
+  final Livro livro; // o livro que foi tocado
   const TelaCompra({super.key, required this.livro});
 
   // Só deixa comprar quem estiver logado
@@ -20,6 +22,17 @@ class TelaCompra extends StatelessWidget {
       MaterialPageRoute(builder: (_) => const TelaLogin()),
     );
     return false;
+  }
+
+  // Ficha técnica montada com os dados do livro (só o que foi preenchido)
+  List<List<String>> _ficha() {
+    return [
+      ['Tipo', livro.tipo],
+      ['Categoria', livro.categoria],
+      ['Autor', livro.autor],
+      if (livro.editora.isNotEmpty) ['Editora', livro.editora],
+      if (livro.paginas > 0) ['Páginas', '${livro.paginas}'],
+    ];
   }
 
   // Linha com ícone + texto (segurança, devolução, vendedor)
@@ -61,25 +74,12 @@ class TelaCompra extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             // ----- título, autor e nota -----
-            Text('de ${livro['autor']}',
+            Text('de ${livro.autor}',
                 style: const TextStyle(color: Cores.legitimo)),
             const SizedBox(height: 4),
             Text(
-              livro['titulo'],
+              livro.titulo,
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Text(livro['nota'],
-                    style: const TextStyle(fontWeight: FontWeight.bold)),
-                const SizedBox(width: 6),
-                for (var i = 0; i < 5; i++)
-                  const Icon(Icons.star, size: 18, color: Cores.estrela),
-                const SizedBox(width: 6),
-                Text('(${compra['avaliacoes']})',
-                    style: const TextStyle(color: Cores.legitimo)),
-              ],
             ),
 
             // ----- capa -----
@@ -89,28 +89,42 @@ class TelaCompra extends StatelessWidget {
               alignment: Alignment.center,
               padding: const EdgeInsets.all(16),
               color: const Color(0xFFF3F3F3),
-              child: livro['capa'] != null
-                  ? Image.asset(livro['capa'], fit: BoxFit.contain)
-                  : const Icon(Icons.menu_book, size: 96, color: Colors.grey),
+              child: CapaLivro(
+                url: livro.capa,
+                altura: double.infinity,
+                largura: double.infinity,
+                ajuste: BoxFit.contain,
+              ),
             ),
 
             // ----- preço e entrega -----
             const Divider(height: 32),
             Text(
-              livro['preco'],
+              livro.precoTexto,
               style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w400),
             ),
-            Text(compra['parcelas'],
+            Text(livro.parcelaTexto,
                 style: const TextStyle(color: Colors.grey)),
             const SizedBox(height: 12),
-            Text(
-              compra['frete'],
-              style: const TextStyle(
-                color: Color(0xFF007600),
-                fontWeight: FontWeight.bold,
+            if (livro.tipo == 'E-book') ...[
+              const Text(
+                'Entrega imediata',
+                style: TextStyle(
+                  color: Color(0xFF007600),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            Text(compra['prazo']),
+              const Text('Disponível para leitura logo após o pagamento.'),
+            ] else ...[
+              Text(
+                compra['frete'],
+                style: const TextStyle(
+                  color: Color(0xFF007600),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(compra['prazo']),
+            ],
             const SizedBox(height: 12),
             const Text(
               'Em estoque',
@@ -180,9 +194,10 @@ class TelaCompra extends StatelessWidget {
             const Text('Sobre este livro',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            // se o livro tiver "descricao" no JSON usa ela, senão usa a padrão
             Text(
-              livro['descricao'] ?? compra['descricao'],
+              livro.descricao.isNotEmpty
+                  ? livro.descricao
+                  : 'Este livro ainda não tem descrição.',
               style: const TextStyle(height: 1.5),
             ),
 
@@ -191,7 +206,7 @@ class TelaCompra extends StatelessWidget {
             const Text('Ficha técnica',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            for (var item in compra['ficha'])
+            for (final item in _ficha())
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
@@ -203,10 +218,10 @@ class TelaCompra extends StatelessWidget {
                   children: [
                     SizedBox(
                       width: 120,
-                      child: Text(item['campo'],
+                      child: Text(item[0],
                           style: const TextStyle(fontWeight: FontWeight.bold)),
                     ),
-                    Expanded(child: Text(item['valor'])),
+                    Expanded(child: Text(item[1])),
                   ],
                 ),
               ),
