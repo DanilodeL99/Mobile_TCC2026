@@ -1,28 +1,18 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
+import '../acesso.dart';
+import '../carrinho_servico.dart';
 import '../dados.dart';
+import '../modelos/item_carrinho.dart';
 import '../modelos/livro.dart';
-import '../sessao.dart';
+import '../modelos/pedido.dart';
 import '../widgets/capa_livro.dart';
-import 'tela_login.dart';
+import 'tela_carrinho.dart';
+import 'tela_finalizar_compra.dart';
 
 class TelaCompra extends StatelessWidget {
   final Livro livro; // o livro que foi tocado
   const TelaCompra({super.key, required this.livro});
-
-  // Só deixa comprar quem estiver logado
-  bool _estaLogado(BuildContext context) {
-    if (usuarioLogado.value != null) return true;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-          content: Text('Entre na sua conta para continuar a compra.')),
-    );
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const TelaLogin()),
-    );
-    return false;
-  }
 
   // Ficha técnica montada com os dados do livro (só o que foi preenchido)
   List<List<String>> _ficha() {
@@ -65,7 +55,7 @@ class TelaCompra extends StatelessWidget {
               style: TextStyle(fontSize: 16)),
           actions: [
             IconButton(
-              onPressed: () {},
+              onPressed: () => abrirCarrinho(context),
               icon: const Icon(Icons.shopping_cart_outlined),
             ),
           ],
@@ -117,7 +107,7 @@ class TelaCompra extends StatelessWidget {
               const Text('Disponível para leitura logo após o pagamento.'),
             ] else ...[
               Text(
-                compra['frete'],
+                'Frete ${formatarPreco(valorFrete)} · grátis acima de ${formatarPreco(freteGratisAcima)}',
                 style: const TextStyle(
                   color: Color(0xFF007600),
                   fontWeight: FontWeight.bold,
@@ -155,8 +145,20 @@ class TelaCompra extends StatelessWidget {
               height: 48,
               child: ElevatedButton(
                 onPressed: () {
-                  if (!_estaLogado(context)) return;
-                  // aqui entra a compra no futuro
+                  if (!exigirLogin(
+                      context, 'Entre na sua conta para continuar a compra.')) {
+                    return;
+                  }
+                  // compra direta: só este livro, sem passar pelo carrinho
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => TelaFinalizarCompra(
+                        itens: [ItemCarrinho.deLivro(livro)],
+                        deCarrinho: false,
+                      ),
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Cores.legitimo,
@@ -170,9 +172,28 @@ class TelaCompra extends StatelessWidget {
             SizedBox(
               height: 48,
               child: OutlinedButton(
-                onPressed: () {
-                  if (!_estaLogado(context)) return;
-                  // aqui entra a compra no futuro
+                onPressed: () async {
+                  if (!exigirLogin(context,
+                      'Entre na sua conta para adicionar ao carrinho.')) {
+                    return;
+                  }
+
+                  final erro = await CarrinhoServico.adicionar(livro);
+                  if (!context.mounted) return;
+
+                  if (erro != null) {
+                    avisar(context, erro);
+                    return;
+                  }
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('Livro adicionado ao carrinho.'),
+                      action: SnackBarAction(
+                        label: 'VER CARRINHO',
+                        onPressed: () => abrirCarrinho(context),
+                      ),
+                    ),
+                  );
                 },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Cores.legitimo,

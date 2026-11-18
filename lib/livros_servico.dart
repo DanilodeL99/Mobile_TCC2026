@@ -17,7 +17,7 @@ String traduzirErroFirestore(Object erro) {
   if (erro is FirebaseException) {
     switch (erro.code) {
       case 'permission-denied':
-        return 'Sem permissão no banco. Entre na sua conta e confira as regras do Firestore.';
+        return 'Sem permissão. Só administradores podem fazer isso (confira também as regras do Firestore).';
       case 'unavailable':
         return 'Sem conexão com o banco. Verifique sua internet.';
       case 'not-found':

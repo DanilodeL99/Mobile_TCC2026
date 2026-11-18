@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../sessao.dart';
-import '../telas/tela_gerenciar_livros.dart';
+import '../telas/tela_carrinho.dart';
+import '../telas/tela_meus_pedidos.dart';
+import '../telas/tela_painel_admin.dart';
 import '../telas/tela_login.dart';
 
 // Menu hambúrguer da livraria
@@ -79,13 +81,41 @@ class MenuLateral extends StatelessWidget {
             onTap: () {},
           ),
           const Divider(),
-          // CRUD dos livros (cadastrar, editar e excluir)
           ListTile(
-            leading: const Icon(Icons.library_add_outlined),
-            title: const Text('Gerenciar livros'),
+            leading: const Icon(Icons.shopping_cart_outlined),
+            title: const Text('Meu carrinho'),
             onTap: () {
               Navigator.pop(context); // fecha o menu
-              abrirGerenciarLivros(context);
+              abrirCarrinho(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: const Text('Meus pedidos'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const TelaMeusPedidos()),
+              );
+            },
+          ),
+          // só aparece para administradores
+          ValueListenableBuilder<Usuario?>(
+            valueListenable: usuarioLogado,
+            builder: (context, usuario, _) {
+              if (usuario == null || !usuario.ehAdmin) {
+                return const SizedBox.shrink();
+              }
+              return ListTile(
+                leading: const Icon(Icons.admin_panel_settings_outlined,
+                    color: Cores.legitimo),
+                title: const Text('Painel do administrador'),
+                onTap: () {
+                  Navigator.pop(context);
+                  abrirPainelAdmin(context);
+                },
+              );
             },
           ),
           ListTile(

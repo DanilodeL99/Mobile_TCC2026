@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'sessao.dart';
@@ -45,13 +46,11 @@ String _traduzirErro(Object erro) {
     return 'O Firebase não foi configurado. Rode "flutterfire configure".';
   }
 
-  // TEMPORÁRIO: mostra o motivo real para descobrirmos o problema.
-  // Depois que funcionar, troque por: return 'Algo deu errado. Tente novamente em instantes.';
-  if (erro is FirebaseException) {
-    return 'Erro do Firebase [${erro.code}]: ${erro.message}';
-  }
-  return 'Erro: $erro';
+  return 'Algo deu errado. Tente novamente em instantes.';
 }
+
+// Usado por outras partes do app (ex.: o admin criando usuários)
+String traduzirErroAuth(Object erro) => _traduzirErro(erro);
 
 // ---------- CADASTRAR ----------
 // Devolve null se deu certo, ou o texto do erro.
@@ -69,6 +68,25 @@ Future<String?> cadastrar(String nome, String email, String senha) async {
       await credencial.user?.reload();
     } catch (erro) {
       debugPrint('Não foi possível salvar o nome: $erro');
+    }
+
+    // Todo cadastro feito pelo app nasce como CLIENTE.
+    // Só um administrador consegue mudar isso depois.
+    final usuario = credencial.user;
+    if (usuario != null) {
+      try {
+        await FirebaseFirestore.instance
+            .collection('usuarios')
+            .doc(usuario.uid)
+            .set({
+          'nome': nome,
+          'email': email,
+          'papel': papelCliente,
+          'criadoEm': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true)).timeout(_limite);
+      } catch (erro) {
+        debugPrint('Não foi possível salvar o perfil: $erro');
+      }
     }
 
     atualizarSessao(FirebaseAuth.instance.currentUser);

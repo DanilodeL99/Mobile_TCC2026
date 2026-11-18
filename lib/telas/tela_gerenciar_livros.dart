@@ -1,25 +1,14 @@
 import 'package:flutter/material.dart';
+import '../acesso.dart';
 import '../cores.dart';
 import '../livros_servico.dart';
 import '../modelos/livro.dart';
-import '../sessao.dart';
 import '../widgets/capa_livro.dart';
 import 'tela_formulario_livro.dart';
-import 'tela_login.dart';
 
-// Abre a tela de gerenciar livros. Quem não estiver logado vai para o login.
+// Abre a tela de gerenciar livros. Só administradores entram.
 void abrirGerenciarLivros(BuildContext context) {
-  if (usuarioLogado.value == null) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-          content: Text('Entre na sua conta para gerenciar os livros.')),
-    );
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const TelaLogin()),
-    );
-    return;
-  }
+  if (!exigirAdmin(context)) return;
 
   Navigator.push(
     context,

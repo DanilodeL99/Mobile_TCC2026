@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../dados.dart';
+import '../carrinho_servico.dart';
 import '../livros_servico.dart';
+import '../modelos/item_carrinho.dart';
 import '../modelos/livro.dart';
 import '../sessao.dart';
 import '../widgets/livraria_widgets.dart';
 import '../widgets/menu_lateral.dart';
 import '../widgets/menu_perfil.dart';
+import 'tela_carrinho.dart';
 import 'tela_gerenciar_livros.dart';
 
 class PaginaLivraria extends StatefulWidget {
@@ -54,6 +57,37 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
       height: 36,
       fit: BoxFit.contain,
       errorBuilder: (context, erro, pilha) => nome,
+    );
+  }
+
+  // Ícone do carrinho: se a pessoa estiver logada, mostra o contador de itens
+  Widget _iconeCarrinho() {
+    const icone = Icon(Icons.shopping_cart_outlined);
+
+    return ValueListenableBuilder<Usuario?>(
+      valueListenable: usuarioLogado,
+      builder: (context, usuario, _) {
+        if (usuario == null) return icone;
+
+        return StreamBuilder<List<ItemCarrinho>>(
+          // o id na key faz o contador trocar de carrinho se mudar o usuário
+          key: ValueKey(usuario.id),
+          stream: CarrinhoServico.ouvir(),
+          builder: (context, snapshot) {
+            var quantidade = 0;
+            for (final item in snapshot.data ?? <ItemCarrinho>[]) {
+              quantidade += item.quantidade;
+            }
+            return Badge(
+              isLabelVisible: quantidade > 0,
+              backgroundColor: Colors.white,
+              textColor: Cores.legitimo,
+              label: Text('$quantidade'),
+              child: icone,
+            );
+          },
+        );
+      },
     );
   }
 
@@ -191,20 +225,37 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Cadastre o primeiro livro para ele aparecer aqui.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey),
-                ),
-                const SizedBox(height: 16),
-                ElevatedButton.icon(
-                  onPressed: () => abrirGerenciarLivros(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Cores.legitimo,
-                    foregroundColor: Colors.white,
-                  ),
-                  icon: const Icon(Icons.add),
-                  label: const Text('Cadastrar livro'),
+                ValueListenableBuilder<Usuario?>(
+                  valueListenable: usuarioLogado,
+                  builder: (context, usuario, _) {
+                    // só o administrador cadastra livros
+                    if (usuario != null && usuario.ehAdmin) {
+                      return Column(
+                        children: [
+                          const Text(
+                            'Cadastre o primeiro livro para ele aparecer aqui.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton.icon(
+                            onPressed: () => abrirGerenciarLivros(context),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Cores.legitimo,
+                              foregroundColor: Colors.white,
+                            ),
+                            icon: const Icon(Icons.add),
+                            label: const Text('Cadastrar livro'),
+                          ),
+                        ],
+                      );
+                    }
+                    return const Text(
+                      'Volte em breve: novos livros serão adicionados.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.grey),
+                    );
+                  },
                 ),
               ],
             ),
@@ -258,10 +309,10 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
             child: _logo(livraria),
           ),
           actions: [
-            // CARRINHO: ainda sem lógica
+            // CARRINHO: o número mostra quantos itens estão nele
             IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.shopping_cart_outlined),
+              onPressed: () => abrirCarrinho(context),
+              icon: _iconeCarrinho(),
             ),
             GestureDetector(
               onTap: () => abrirMenuPerfil(context),
