@@ -29,7 +29,7 @@ class Fontes {
     );
   }
 
-    // Fonte condensada (nome gigante e caixa de nome, como na Nikke)
+    // Fonte condensada 
   static TextStyle condensada(double tamanho, {Color cor = Cores.tinta}) {
     return GoogleFonts.oswald(
       fontSize: tamanho,
@@ -50,7 +50,7 @@ class Fontes {
 
 
 
-// Tema da Livraria e da tela de compra (vermelho da Legítimo)
+// Tema da Livraria e da tela de compra
 ThemeData temaLivraria() {
   return ThemeData(
     useMaterial3: true,

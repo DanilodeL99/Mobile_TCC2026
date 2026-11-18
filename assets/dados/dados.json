@@ -1,27 +1,27 @@
 {
   "empresa": {
     "nome": "IPERENE",
-    "slogan": "Inserir texto kk",
+    "slogan": "",
     "logo": "assets/imagens/iperene_logo.png",
-    "quemSomos": "Inserir texto kk",
-    "citacao": "Inseir texto kk",
+    "quemSomos": "Uma empresa dedicada à programação de softwares  dispositivos para a implementação de outras empresas, podendo ser classificada como terceirizada, pois participa dos processos de criação de software de outras organizações. Chama a atenção do mercado por ser muito favorável a mudanças e capaz de atuar em diferentes funções e setores na criação de sistemas amplamente qualificados.",
+    "citacao": "          Adapte-se e floreça",
     "mascote": {
-      "nome": "Inserir texto kk",
+      "nome": "IPERENE",
       "funcao": "Mascote oficial",
-      "descricao": "Inserir texto kk",
+      "descricao": "Um bem-te-vi que representa a parte livre e criativa da empresa, sempre disposta a enfrentar novos desafios e a voar longe. ",
       "imagem": "assets/imagens/mascote.png"
     },
     "projetos": [
       {
         "titulo": "Livraria digital",
-        "texto": "Inserir texto kk",
+        "texto": "A Legítimo é uma livraria com loja física e digital, focada em ficção.",
         "imagem": "assets/imagens/legitimo_logo.png",
         "botao": "Abrir livraria",
         "aba": 2
       },
       {
         "titulo": "Skimming",
-        "texto": "Inserir texto kk",
+        "texto": "Jogo de plataforma com elementos de diferentes tipos literários dentro dos conceitos de ficção.",
         "imagem": null,
         "botao": "Conhecer o jogo",
         "aba": 1
@@ -30,7 +30,7 @@
     "equipe": [
       { "nome": "Breno Henrique da Silva Souza", "cargo": "Maligno", "foto": "assets/imagens/breno.png"  },
       { "nome": "Danilo de Lima Sant'ana Campos", "cargo": "Vagabundo", "foto": "assets/imagens/DaniloGoatCriadorDOMobile.png"  },
-      { "nome": "Jão LUCCAS", "cargo": "de férias", "foto": "assets/imagens/jaoluccas.png"  },
+      { "nome": "João Lucca Medeiros Pitale", "cargo": "de férias", "foto": "assets/imagens/jaoluccas.png"  },
       { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Skrillex", "foto": "assets/imagens/HL.png"  },
       { "nome": "Laura Vargas Piedemonte", "cargo": "Skimming legal wooow", "foto": "assets/imagens/laura.png" }
     ],

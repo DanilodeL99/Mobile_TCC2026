@@ -73,7 +73,7 @@ class PaginaEmpresa extends StatelessWidget {
               ),
             ),
 
-            // ----- 01 QUEM SOMOS -----
+            //  01 QUEM SOMOS 
             const TituloSecao(numero: '01', titulo: 'Quem somos'),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),

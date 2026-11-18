@@ -55,7 +55,7 @@ class CardMascote extends StatelessWidget {
           ),
           const SizedBox(height: 32),
 
-          // QUEM É O MASCOTE
+   
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             color: Cores.tinta,
