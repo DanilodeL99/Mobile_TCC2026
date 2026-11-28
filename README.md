@@ -1,4 +1,4 @@
-# Aplicativo Iperene / Skimming & Legítimo
+# Aplicativo Iperene
 
 ## Sobre o Aplicativo
 
