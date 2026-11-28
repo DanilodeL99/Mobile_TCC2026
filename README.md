@@ -35,20 +35,16 @@ A aplicação combina dados estáticos armazenados localmente em JSON (para os c
 
 A documentação técnica do aplicativo está organizada nas seguintes páginas:
 
-**Skimming — Wiki**
-
-- [[Home]]
-- [[Desenvolvimento e Tecnologias Utilizadas]]
-- [[Protótipo e Identidade Visual]]
-- [[Tela Empresa]]
-- [[Tela Skimming]]
-- [[Tela Livraria]]
-- [[Login e Cadastro]]
-- [[Carrinho e Compra]]
-- [[Painel Administrativo]]
-- [[Banco de Dados]]
-- [[Referências]]
-
+- [Introdução — Home](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Home)
+- [Desenvolvimento e Tecnologias Utilizadas](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Desenvolvimento-e-Tecnologias-Utilizadas)
+- [Protótipo e Identidade Visual](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Prot%C3%B3tipo-e-Identidade-Visual)
+- [Tela Inicial](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Tela-Inicial)
+- [Tela Cardápio](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Tela-Card%C3%A1pio)
+- [Tela Jogo](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Tela-Jogo)
+- [Tela Personagens](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Tela-Personagens)
+- [Tela Mecânicas](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Tela-Mec%C3%A2nicas)
+- [Tela Configurações](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Tela-Configura%C3%A7%C3%B5es)
+- [Referências](https://github.com/DanilodeL99/Mobile_TCC2026/wiki/Refer%C3%AAncias)
 
 ---
 
