@@ -38,17 +38,16 @@ A documentação técnica do aplicativo está organizada nas seguintes páginas:
 **Skimming — Wiki**
 
 - [[Home]]
-- [[02. Desenvolvimento e Tecnologias Utilizadas]]
-- [[03. Protótipo e Identidade Visual]]
-- [[04. Tela Empresa]]
-- [[05. Tela Skimming]]
-- [[06. Tela Livraria]]
-- [[07. Login e Cadastro]]
-- [[08. Carrinho e Compra]]
-- [[09. Painel Administrativo]]
-- [[10. Banco de Dados]]
-- [[11. Melhorias Futuras]]
-- [[12. Referências]]
+- [[Desenvolvimento e Tecnologias Utilizadas]]
+- [[Protótipo e Identidade Visual]]
+- [[Tela Empresa]]
+- [[Tela Skimming]]
+- [[Tela Livraria]]
+- [[Login e Cadastro]]
+- [[Carrinho e Compra]]
+- [[Painel Administrativo]]
+- [[Banco de Dados]]
+- [[Referências]]
 
 
 ---
