@@ -37,10 +37,10 @@ class _TelaCadastroState extends State<TelaCadastro> {
       _erro = null;
     });
 
-    // 1) confere os campos
+   
     if (!_formKey.currentState!.validate()) return;
 
-    // 2) cria a conta no Firebase
+   
     setState(() {
       _carregando = true;
     });
@@ -54,7 +54,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
       _carregando = false;
     });
 
-    // 3) deu erro
+   
     if (erro != null) {
       setState(() {
         _erro = erro;
@@ -62,7 +62,7 @@ class _TelaCadastroState extends State<TelaCadastro> {
       return;
     }
 
-    // 4) deu certo: a pessoa já está logada, então volta avisando "true"
+    
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Conta criada com sucesso! Você já está conectado.')),
     );

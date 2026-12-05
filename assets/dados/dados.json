@@ -1,12 +1,12 @@
 {
   "empresa": {
     "nome": "IPERENE",
-    "slogan": "",
+    "slogan": "Criar é inovar, lembrar é permanecer",
     "logo": "assets/imagens/iperene_logo.png",
     "quemSomos": "Uma empresa dedicada à programação de softwares  dispositivos para a implementação de outras empresas, podendo ser classificada como terceirizada, pois participa dos processos de criação de software de outras organizações. Chama a atenção do mercado por ser muito favorável a mudanças e capaz de atuar em diferentes funções e setores na criação de sistemas amplamente qualificados.",
     "citacao": "          Adapte-se e floreça",
     "mascote": {
-      "nome": "IPERENE",
+      "nome": "IRENE",
       "funcao": "Mascote oficial",
       "descricao": "Um bem-te-vi que representa a parte livre e criativa da empresa, sempre disposta a enfrentar novos desafios e a voar longe. ",
       "imagem": "assets/imagens/mascote.png"
@@ -15,24 +15,24 @@
       {
         "titulo": "Livraria digital",
         "texto": "A Legítimo é uma livraria com loja física e digital, focada em ficção.",
-        "imagem": "assets/imagens/legitimo_logo.png",
+        "imagem": "assets/imagens/legitimo_banner.png",
         "botao": "Abrir livraria",
         "aba": 2
       },
       {
         "titulo": "Skimming",
         "texto": "Jogo de plataforma com elementos de diferentes tipos literários dentro dos conceitos de ficção.",
-        "imagem": null,
+        "imagem": "assets/imagens/skimming_logo.png",
         "botao": "Conhecer o jogo",
         "aba": 1
       }
     ],
     "equipe": [
-      { "nome": "Breno Henrique da Silva Souza", "cargo": "Maligno", "foto": "assets/imagens/breno.png"  },
-      { "nome": "Danilo de Lima Sant'ana Campos", "cargo": "Vagabundo", "foto": "assets/imagens/DaniloGoatCriadorDOMobile.png"  },
-      { "nome": "João Lucca Medeiros Pitale", "cargo": "de férias", "foto": "assets/imagens/jaoluccas.png"  },
-      { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Skrillex", "foto": "assets/imagens/HL.png"  },
-      { "nome": "Laura Vargas Piedemonte", "cargo": "Skimming legal wooow", "foto": "assets/imagens/laura.png" }
+      { "nome": "Breno Henrique da Silva Souza", "cargo": "Desenvolvedor Unity", "foto": "assets/imagens/breno.png"  },
+      { "nome": "Danilo de Lima Sant'ana Campos", "cargo": "Desenvolvedor Mobile", "foto": "assets/imagens/DaniloGoatCriadorDOMobile.png"  },
+      { "nome": "João Lucca Medeiros Pitale", "cargo": "Game Designer", "foto": "assets/imagens/jaoluccas.png"  },
+      { "nome": "Vinicius Gabriel Almeida da Silva", "cargo": "Sound Designer", "foto": "assets/imagens/HL.png"  },
+      { "nome": "Laura Vargas Piedemonte", "cargo": "Diretora de Arte", "foto": "assets/imagens/laura.png" }
     ],
     "rodape": "© 2026 Iperene"
   },
@@ -40,34 +40,33 @@
   "skimming": {
     "titulo": "SKIMMING",
     "genero": "GÊNERO · PLATAFORMA",
-    "capa": null,
+    "capa": "assets/imagens/skimming_logo_fundo.png",
     "trailer": "assets/videos/trailer.mp4",
-    "lore": "Inserir texto kk",
+    "lore": "Ao entrar em uma estranha livraria após um dia comum, Diana acredita ter encontrado apenas mais um lugar do qual rapidamente irá embora. Porém, quando uma falha no Núcleo da Livraria Central desencadeia o surgimento do Ruído, uma anomalia capaz de corromper narrativas, misturar gêneros incompatíveis e ameaçar a existência de histórias inteiras, ela é inesperadamente escolhida para atravessar diferentes mundos e restaurar o equilíbrio entre as narrativas. Durante sua jornada, Diana explora universos inspirados em diferentes estilos literários, como fantasia, ficção científica, romance, mistério e aventura, utilizando mecânicas de parkour em primeira pessoa, movimentação fluida e habilidades adaptadas às regras de cada realidade visitada, combinando magia, tecnologia e elementos próprios de cada narrativa.",
     "personagens": [
-  { "nome": "Saber", "descricao": "personagem divertido e hipotético ou shii 👀 1.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 2", "descricao": "personagem divertido e hipotético ou shii 👀 2.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 3", "descricao": "personagem divertido e hipotético ou shii 👀 3.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 4", "descricao": "personagem divertido e hipotético ou shii 👀 4.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 5", "descricao": "personagem divertido e hipotético ou shii 👀 5.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 6", "descricao": "personagem divertido e hipotético ou shii 👀 6.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 7", "descricao": "personagem divertido e hipotético ou shii 👀 7.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" },
-  { "nome": "Saber 8", "descricao": "personagem divertido e hipotético ou shii 👀 8.", "imagem": "assets/imagens/saber.png", "miniatura": "assets/imagens/saber.png" }
+  { "nome": "diana", "descricao": "personagem 1.", "imagem": "assets/imagens/diana.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "yazel", "descricao": "personagem 2.", "imagem": "assets/imagens/yazel.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "amara", "descricao": "personagem 3.", "imagem": "assets/imagens/amara.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "desir", "descricao": "personagem 4.", "imagem": "assets/imagens/desir.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "melina", "descricao": "personagem 5.", "imagem": "assets/imagens/melina.png", "miniatura": "assets/imagens/saber.png" },
+  { "nome": "archie", "descricao": "personagem 6.", "imagem": "assets/imagens/archie.png", "miniatura": "assets/imagens/saber.png" }
+ 
 ],
     "fases": [
-      { "titulo": "Fase 1 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },
-      { "titulo": "Fase 2 - Nome da fase", "texto": "Inserir texto kk", "imagem": null },
-      { "titulo": "Fase 3 - Nome da fase", "texto": "Inserir texto kk", "imagem": null }
+      { "titulo": "Fase 1 - Nome da fase", "texto": "Inserir texto ", "imagem": null },
+      { "titulo": "Fase 2 - Nome da fase", "texto": "Inserir texto ", "imagem": null },
+      { "titulo": "Fase 3 - Nome da fase", "texto": "Inserir texto ", "imagem": null }
     ],
     "features": [
-      { "titulo": "Feature 1", "texto": "Inserir texto kk", "imagem": null },
-      { "titulo": "Feature 2", "texto": "Inserir texto kk", "imagem": null },
-      { "titulo": "Feature 3", "texto": "Inserir texto kk", "imagem": null }
+      { "titulo": "Feature 1", "texto": "Inserir texto ", "imagem": null },
+      { "titulo": "Feature 2", "texto": "Inserir texto ", "imagem": null },
+      { "titulo": "Feature 3", "texto": "Inserir texto ", "imagem": null }
     ]
   },
 
   "livraria": {
     "nome": "Legítimo",
-    "slogan": "Onde cada página encontra seu leitor.",
+    "slogan": " ''Onde cada página encontra seu leitor.'' ",
     "logo": "assets/imagens/legitimo_logo.png",
     "entrega": "Enviar para Seu Nome - 00000-000",
     "banner": null,

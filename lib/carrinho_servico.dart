@@ -4,6 +4,7 @@ import 'livros_servico.dart';
 import 'modelos/item_carrinho.dart';
 import 'modelos/livro.dart';
 import 'modelos/pedido.dart';
+import 'biblioteca_servico.dart';
 
 const Duration _limite = Duration(seconds: 15);
 const String _semLogin = 'Entre na sua conta para usar o carrinho.';
@@ -27,13 +28,14 @@ class CarrinhoServico {
 
     return colecao.snapshots().map((consulta) {
       final lista = consulta.docs.map(ItemCarrinho.doFirestore).toList();
-      lista.sort((a, b) => a.titulo.toLowerCase().compareTo(b.titulo.toLowerCase()));
+      lista.sort(
+          (a, b) => a.titulo.toLowerCase().compareTo(b.titulo.toLowerCase()));
       return lista;
     });
   }
 
   // Devolve null se deu certo, ou o texto do erro/aviso
-  static Future<String?> adicionar(Livro livro) async {
+  static Future<String?> adicionar(Livro livro, {int quantidade = 1}) async {
     final colecao = _colecao();
     if (colecao == null) return _semLogin;
 
@@ -42,14 +44,20 @@ class CarrinhoServico {
       final atual = await ref.get().timeout(_limite);
       final qtdAtual = (atual.data()?['quantidade'] as num?)?.toInt() ?? 0;
 
-      if (livro.tipo == 'E-book' && qtdAtual >= 1) {
-        return 'Este e-book já está no seu carrinho.';
-      }
-      if (qtdAtual >= maxUnidades) {
-        return 'Limite de $maxUnidades unidades por livro.';
+      // item digital: só 1 por conta (e nunca de novo se já está na biblioteca)
+      if (livro.ehDigital) {
+        if (await BibliotecaServico.jaPossui(livro.id)) {
+          return 'Você já possui este item na sua biblioteca.';
+        }
+        if (qtdAtual >= 1) {
+          return 'Este item digital já está no seu carrinho.';
+        }
       }
 
-      final dados = ItemCarrinho.deLivro(livro, quantidade: qtdAtual + 1).paraMapa();
+      // item digital é sempre 1 licença; livro físico soma a quantidade escolhida
+      final soma = livro.ehDigital ? 1 : (quantidade < 1 ? 1 : quantidade);
+      final dados =
+          ItemCarrinho.deLivro(livro, quantidade: qtdAtual + soma).paraMapa();
       await ref.set(dados).timeout(_limite);
       return null;
     } catch (erro) {
@@ -61,7 +69,9 @@ class CarrinhoServico {
     final colecao = _colecao();
     if (colecao == null) return _semLogin;
 
-    final qtd = quantidade < 1 ? 1 : (quantidade > maxUnidades ? maxUnidades : quantidade);
+    final qtd = quantidade < 1
+        ? 1
+        : (quantidade > maxUnidades ? maxUnidades : quantidade);
     try {
       await colecao.doc(id).update({'quantidade': qtd}).timeout(_limite);
       return null;

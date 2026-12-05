@@ -170,7 +170,7 @@ class _TelaGerenciarLivrosState extends State<TelaGerenciarLivros> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                '${livro.tipo} · ${livro.categoria} · ${livro.precoTexto}',
+                                '${livro.tipo} · ${livro.tagsTexto} · ${livro.precoTexto}',
                                 style: const TextStyle(fontSize: 12),
                               ),
                             ],

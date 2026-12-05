@@ -56,7 +56,8 @@ class _TelaCarrinhoState extends State<TelaCarrinho> {
   }
 
   // Linha do resumo (Subtotal, Frete, Total)
-  Widget _linha(String rotulo, String valor, {bool destaque = false, Color? cor}) {
+  Widget _linha(String rotulo, String valor,
+      {bool destaque = false, Color? cor}) {
     final estilo = TextStyle(
       fontSize: destaque ? 18 : 14,
       fontWeight: destaque ? FontWeight.bold : FontWeight.normal,
@@ -175,8 +176,9 @@ class _TelaCarrinhoState extends State<TelaCarrinho> {
                   ),
                   const SizedBox(height: 4),
                   if (item.ehDigital)
-                    const Text('E-book · 1 unidade',
-                        style: TextStyle(color: Colors.grey, fontSize: 12))
+                    Text('${item.tipo} · 1 licença por conta',
+                        style:
+                            const TextStyle(color: Colors.grey, fontSize: 12))
                   else
                     Row(
                       children: [
@@ -184,8 +186,9 @@ class _TelaCarrinhoState extends State<TelaCarrinho> {
                           visualDensity: VisualDensity.compact,
                           tooltip: 'Diminuir',
                           onPressed: item.quantidade > 1
-                              ? () => _executar(CarrinhoServico.alterarQuantidade(
-                                  item.id, item.quantidade - 1))
+                              ? () => _executar(
+                                  CarrinhoServico.alterarQuantidade(
+                                      item.id, item.quantidade - 1))
                               : null,
                           icon: const Icon(Icons.remove_circle_outline),
                         ),
@@ -196,8 +199,9 @@ class _TelaCarrinhoState extends State<TelaCarrinho> {
                           visualDensity: VisualDensity.compact,
                           tooltip: 'Aumentar',
                           onPressed: item.quantidade < maxUnidades
-                              ? () => _executar(CarrinhoServico.alterarQuantidade(
-                                  item.id, item.quantidade + 1))
+                              ? () => _executar(
+                                  CarrinhoServico.alterarQuantidade(
+                                      item.id, item.quantidade + 1))
                               : null,
                           icon: const Icon(Icons.add_circle_outline),
                         ),

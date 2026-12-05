@@ -6,13 +6,14 @@ import 'firebase_options.dart'; // criado pelo "flutterfire configure"
 import 'sessao.dart';
 import 'telas/hub_principal.dart';
 
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  try {
+  try { 
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
-    );
+    );  
     iniciarSessao(); // fica escutando quem entra e sai
   } catch (erro) {
     debugPrint('O Firebase não iniciou: $erro');

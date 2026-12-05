@@ -10,11 +10,11 @@ import '../widgets/card_projeto.dart';
 import '../widgets/card_membro.dart';
 
 class PaginaEmpresa extends StatelessWidget {
-  // função que troca a aba do app (vem do HubPrincipal)
+  // função que troca a aba do app
   final void Function(int) irParaAba;
   const PaginaEmpresa({super.key, required this.irParaAba});
 
-  // Logo da Iperene (se a imagem não for encontrada, mostra o nome)
+  // Logo da Iperene
   Widget _logo(dynamic empresa) {
     final nome = Text(empresa['nome'], style: Fontes.titulo(48));
     if (empresa['logo'] == null) return nome;
@@ -37,7 +37,7 @@ class PaginaEmpresa extends StatelessWidget {
         bottom: false,
         child: ListView(
           children: [
-            // ----- TOPO: listras + painel com a logo -----
+ 
             SizedBox(
               height: 360,
               child: Stack(
@@ -104,7 +104,7 @@ class PaginaEmpresa extends StatelessWidget {
               ),
             ),
 
-            // ----- 02 MASCOTE -----
+            // 02 MASCOTE 
             const TituloSecao(numero: '02', titulo: 'Mascote'),
             CardMascote(
               nome: mascote['nome'],
@@ -113,7 +113,7 @@ class PaginaEmpresa extends StatelessWidget {
               imagem: mascote['imagem'],
             ),
 
-            // ----- 03 PROJETOS -----
+            // 03 PROJETOS 
             const TituloSecao(numero: '03', titulo: 'Projetos'),
             for (var i = 0; i < projetos.length; i++)
               CardProjeto(
@@ -125,7 +125,7 @@ class PaginaEmpresa extends StatelessWidget {
                 onTap: () => irParaAba(projetos[i]['aba']),
               ),
 
-            // ----- 04 EQUIPE -----
+            // 04 EQUIPE 
             const TituloSecao(numero: '04', titulo: 'Equipe'),
             SizedBox(
               height: 280,
@@ -143,7 +143,7 @@ class PaginaEmpresa extends StatelessWidget {
               ),
             ),
 
-            // ----- RODAPÉ -----
+            // RODAPÉ 
             const SizedBox(height: 48),
             Center(child: Text(empresa['rodape'], style: Fontes.tecnico(12))),
             const SizedBox(height: 24),

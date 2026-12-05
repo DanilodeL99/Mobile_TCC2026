@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import '../cores.dart';
 import '../sessao.dart';
+import '../telas/pagina_catalogo_digital.dart';
+import '../telas/tela_biblioteca.dart';
 import '../telas/tela_carrinho.dart';
+import '../telas/tela_mais_vendidos.dart';
 import '../telas/tela_meus_pedidos.dart';
 import '../telas/tela_painel_admin.dart';
 import '../telas/tela_login.dart';
@@ -63,22 +66,45 @@ class MenuLateral extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('Livros'),
-            onTap: () {},
+            onTap: () => Navigator.pop(context), // já está na página dos livros
           ),
           ListTile(
             leading: const Icon(Icons.tablet_android),
             title: const Text('E-books'),
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const PaginaCatalogoDigital(tipo: 'E-book'),
+                ),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.headphones_outlined),
             title: const Text('Audiolivros'),
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      const PaginaCatalogoDigital(tipo: 'Audiolivro'),
+                ),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.local_fire_department_outlined),
             title: const Text('Mais vendidos'),
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const TelaMaisVendidos()),
+              );
+            },
           ),
           const Divider(),
           ListTile(
@@ -98,6 +124,14 @@ class MenuLateral extends StatelessWidget {
                 context,
                 MaterialPageRoute(builder: (_) => const TelaMeusPedidos()),
               );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.collections_bookmark_outlined),
+            title: const Text('Minha biblioteca'),
+            onTap: () {
+              Navigator.pop(context);
+              abrirBiblioteca(context);
             },
           ),
           // só aparece para administradores

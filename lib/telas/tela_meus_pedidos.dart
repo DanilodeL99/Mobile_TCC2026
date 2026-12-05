@@ -130,7 +130,7 @@ class _TelaMeusPedidosState extends State<TelaMeusPedidos> {
             Wrap(
               spacing: 8,
               children: [
-                for (final s in statusPedido)
+                for (final s in pedido.statusDisponiveis)
                   ChoiceChip(
                     label: Text(s),
                     selected: pedido.status == s,

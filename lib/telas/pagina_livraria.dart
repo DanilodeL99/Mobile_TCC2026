@@ -9,8 +9,11 @@ import '../sessao.dart';
 import '../widgets/livraria_widgets.dart';
 import '../widgets/menu_lateral.dart';
 import '../widgets/menu_perfil.dart';
+import 'pagina_catalogo_digital.dart';
+import 'tela_biblioteca.dart';
 import 'tela_carrinho.dart';
 import 'tela_gerenciar_livros.dart';
+import 'tela_mais_vendidos.dart';
 
 class PaginaLivraria extends StatefulWidget {
   const PaginaLivraria({super.key});
@@ -22,6 +25,8 @@ class PaginaLivraria extends StatefulWidget {
 class _PaginaLivrariaState extends State<PaginaLivraria> {
   final _campoBusca = TextEditingController();
   String _busca = '';
+  // Tags marcadas no filtro: o livro precisa ter TODAS elas
+  final Set<String> _tagsFiltro = {};
 
   // criada uma vez só: a lista de livros atualiza sozinha quando muda no Firestore
   final Stream<List<Livro>> _livros = LivrosServico.ouvir();
@@ -110,37 +115,129 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
     );
   }
 
-  // ---------- RESULTADOS DA PESQUISA ----------
-  Widget _resultados(List<Livro> livros) {
-    final achados = livros.where((l) => l.combinaCom(_busca)).toList();
+  // ---------- FILTRO POR TAGS ----------
+  // Faixa de chips: toque para marcar ou desmarcar. Marcando várias, só aparecem
+  // os livros que têm todas. Mostra só as tags que existem em algum livro.
+  Widget _faixaTags(List<Livro> livros) {
+    final tags = tagsDisponiveis(livros);
+    if (tags.isEmpty) return const SizedBox.shrink();
 
-    if (achados.isEmpty) {
-      return _aviso(Icons.search_off,
-          'Nenhum livro encontrado para "${_busca.trim()}".');
+    return Container(
+      color: Colors.white,
+      height: 52,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        children: [
+          if (_tagsFiltro.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              child: ActionChip(
+                avatar: const Icon(Icons.close, size: 16),
+                label: const Text('Limpar'),
+                onPressed: () => setState(_tagsFiltro.clear),
+              ),
+            ),
+          for (final nome in tags)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              child: FilterChip(
+                label: Text(nome),
+                selected: _tagsFiltro.contains(nome),
+                onSelected: (marcou) => setState(() {
+                  if (marcou) {
+                    _tagsFiltro.add(nome);
+                  } else {
+                    _tagsFiltro.remove(nome);
+                  }
+                }),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // ---------- RESULTADOS (pesquisa e/ou tags) ----------
+  Widget _resultados(List<Livro> livros) {
+    final achados = livros
+        .where((l) => l.combinaCom(_busca) && l.temTodasAsTags(_tagsFiltro))
+        .toList();
+
+    final String vazio;
+    if (_busca.trim().isNotEmpty) {
+      vazio = 'Nenhum livro encontrado para "${_busca.trim()}"'
+          '${_tagsFiltro.isEmpty ? '' : ' com as tags selecionadas'}.';
+    } else {
+      vazio = 'Nenhum livro tem todas estas tags ao mesmo tempo:\n'
+          '${_tagsFiltro.join(' · ')}';
     }
 
-    return ListView(
+    return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-          child: Text(
-            achados.length == 1
-                ? '1 resultado'
-                : '${achados.length} resultados',
-            style: const TextStyle(color: Colors.grey),
-          ),
+        _faixaTags(livros),
+        Expanded(
+          child: achados.isEmpty
+              ? _aviso(Icons.search_off, vazio)
+              : ListView(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                      child: Text(
+                        achados.length == 1
+                            ? '1 resultado'
+                            : '${achados.length} resultados',
+                        style: const TextStyle(color: Colors.grey),
+                      ),
+                    ),
+                    for (final livro in achados) ...[
+                      ItemResultadoBusca(livro: livro),
+                      const Divider(height: 1),
+                    ],
+                  ],
+                ),
         ),
-        for (final livro in achados) ...[
-          ItemResultadoBusca(livro: livro),
-          const Divider(height: 1),
-        ],
       ],
+    );
+  }
+
+  // Abre outra página da loja
+  void _abrir(Widget pagina) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => pagina));
+  }
+
+  // Botão redondo com ícone e nome (linha de atalhos da vitrine)
+  Widget _atalho(IconData icone, String nome, VoidCallback aoTocar) {
+    return Expanded(
+      child: InkWell(
+        onTap: aoTocar,
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: 22,
+              backgroundColor: const Color(0xFFFDECEC),
+              child: Icon(icone, color: Cores.legitimo),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              nome,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 11),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   // ---------- PÁGINA INICIAL ----------
   Widget _vitrine(List<Livro> livros, dynamic livraria) {
     final ebooks = livros.where((l) => l.tipo == 'E-book').toList();
+    final audiolivros = livros.where((l) => l.tipo == 'Audiolivro').toList();
+
+    // os 10 mais vendidos (só entra quem já vendeu pelo menos 1)
+    final maisVendidos = livros.where((l) => l.vendidos > 0).toList()
+      ..sort((a, b) => b.vendidos.compareTo(a.vendidos));
 
     return ListView(
       children: [
@@ -161,26 +258,27 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
           ),
         ),
 
-        // Categorias: tocar em uma faz a pesquisa por ela
+        // Tags: marque uma ou mais para filtrar
+        _faixaTags(livros),
+
+        // Atalhos para as outras páginas da loja
         Container(
           color: Colors.white,
-          height: 52,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+          margin: const EdgeInsets.only(top: 1),
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
             children: [
-              for (final nome in categoriasLivro)
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                  child: ActionChip(
-                    label: Text(nome),
-                    onPressed: () {
-                      _campoBusca.text = nome;
-                      _pesquisar(nome);
-                    },
-                  ),
-                ),
+              _atalho(Icons.local_fire_department_outlined, 'Mais\nvendidos',
+                  () => _abrir(const TelaMaisVendidos())),
+              _atalho(Icons.tablet_android, 'E-books',
+                  () => _abrir(const PaginaCatalogoDigital(tipo: 'E-book'))),
+              _atalho(
+                  Icons.headphones_outlined,
+                  'Audiolivros',
+                  () =>
+                      _abrir(const PaginaCatalogoDigital(tipo: 'Audiolivro'))),
+              _atalho(Icons.collections_bookmark_outlined, 'Minha\nbiblioteca',
+                  () => abrirBiblioteca(context)),
             ],
           ),
         ),
@@ -265,9 +363,17 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
         if (livros.isNotEmpty) ...[
           const TituloLivraria(texto: 'Novidades'),
           ListaHorizontalLivros(livros: livros.take(10).toList()),
+          if (maisVendidos.isNotEmpty) ...[
+            const TituloLivraria(texto: 'Mais vendidos'),
+            ListaHorizontalLivros(livros: maisVendidos.take(10).toList()),
+          ],
           if (ebooks.isNotEmpty) ...[
             const TituloLivraria(texto: 'E-books'),
             ListaHorizontalLivros(livros: ebooks),
+          ],
+          if (audiolivros.isNotEmpty) ...[
+            const TituloLivraria(texto: 'Audiolivros'),
+            ListaHorizontalLivros(livros: audiolivros),
           ],
           const TituloLivraria(texto: 'Todos os livros'),
           GridView.count(
@@ -353,7 +459,7 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
                 onChanged: _pesquisar,
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'Pesquisar título, autor ou categoria...',
+                  hintText: 'Pesquisar título, autor ou tag...',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _busca.isEmpty
                       ? null
@@ -389,7 +495,9 @@ class _PaginaLivrariaState extends State<PaginaLivraria> {
             }
 
             final livros = snapshot.data!;
-            if (_busca.trim().isNotEmpty) return _resultados(livros);
+            if (_busca.trim().isNotEmpty || _tagsFiltro.isNotEmpty) {
+              return _resultados(livros);
+            }
             return _vitrine(livros, livraria);
           },
         ),

@@ -5,7 +5,7 @@ import 'livro.dart';
 // ---------- regras de valores ----------
 const double freteGratisAcima = 99.0; // compras de livros físicos a partir daqui
 const double valorFrete = 14.90;
-const int maxUnidades = 10; // por livro no carrinho
+const int maxUnidades = 100000; // por livro no carrinho
 const int maxParcelas = 10;
 
 const List<String> statusPedido = [
@@ -88,6 +88,14 @@ class Pedido {
     this.criadoEm,
   });
 
+    // true se o pedido só tem itens digitais (sem endereço, sem frete, sem envio)
+  bool get soDigital => itens.isNotEmpty && itens.every((i) => i.ehDigital);
+
+  // Situações que o administrador pode escolher para este pedido.
+  // Pedido digital não tem "separação" nem "envio".
+  List<String> get statusDisponiveis =>
+      soDigital ? const ['Entregue', 'Cancelado'] : statusPedido;
+
   // Número curto para mostrar ao cliente
   String get numero {
     final base = id.length >= 6 ? id.substring(0, 6) : id;
@@ -110,7 +118,7 @@ class Pedido {
   }
 
   String get enderecoTexto {
-    if (endereco.isEmpty) return 'Entrega digital (e-book)';
+    if (endereco.isEmpty) return 'Entrega digital (liberado na biblioteca)';
     final comp = (endereco['complemento'] ?? '').isNotEmpty
         ? ' (${endereco['complemento']})'
         : '';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../acesso.dart';
+import '../biblioteca_servico.dart';
 import '../carrinho_servico.dart';
 import '../cores.dart';
 import '../modelos/item_carrinho.dart';
@@ -11,6 +12,7 @@ import '../sessao.dart';
 import '../validadores_pagamento.dart';
 import '../widgets/formatadores.dart';
 import '../widgets/qr_simulado.dart';
+import 'tela_biblioteca.dart';
 import 'tela_meus_pedidos.dart';
 
 // Tela de finalizar a compra. O pagamento é SIMULADO: nada é cobrado e
@@ -60,6 +62,13 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
   late final double _total = arredondar(_subtotal + _frete);
   late final bool _precisaEndereco = temLivroFisico(widget.itens);
 
+  // produtos digitais (e-book / audiolivro): sem frete, sem endereço, 1 por conta
+  late final bool _temDigital = widget.itens.any((i) => i.ehDigital);
+  late final bool _soDigital =
+      widget.itens.isNotEmpty && widget.itens.every((i) => i.ehDigital);
+  bool _aceitouTermos = false;
+  bool _erroTermos = false;
+
   @override
   void dispose() {
     _cep.dispose();
@@ -88,6 +97,29 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
       avisar(context, 'Sua sessão terminou. Entre na conta novamente.');
       return;
     }
+
+    // produto digital: precisa aceitar a licença e só pode ser comprado 1 vez por conta
+    if (_temDigital && !_aceitouTermos) {
+      setState(() => _erroTermos = true);
+      avisar(context, 'Aceite os termos da licença digital para continuar.');
+      return;
+    }
+
+    for (final item in widget.itens) {
+      if (!item.ehDigital) continue;
+
+      if (item.quantidade > 1) {
+        avisar(context, '"${item.titulo}" é digital: o limite é 1 por conta.');
+        return;
+      }
+      if (await BibliotecaServico.jaPossui(item.id)) {
+        if (!mounted) return;
+        avisar(context,
+            'Você já possui "${item.titulo}". Cada item digital só pode ser comprado uma vez por conta.');
+        return;
+      }
+    }
+    if (!mounted) return;
 
     FocusScope.of(context).unfocus();
     setState(() => _processando = true);
@@ -123,10 +155,13 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
               'uf': _uf.text.trim().toUpperCase(),
             }
           : <String, String>{},
+      // pedido só com itens digitais já nasce "Entregue" (liberado na biblioteca)
+      status: _soDigital ? 'Entregue' : 'Pago',
       criadoEm: DateTime.now(), // só para exibir; o servidor grava a hora oficial
     );
 
-    final erro = await PedidosServico.salvar(pedido);
+    // grava o pedido, o contador de vendas e a biblioteca de uma vez só
+    final erro = await PedidosServico.finalizar(pedido);
     if (!mounted) return;
 
     if (erro != null) {
@@ -178,7 +213,7 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
   Widget _resumo() {
     String textoFrete;
     if (!_precisaEndereco) {
-      textoFrete = 'Entrega digital';
+      textoFrete = 'Sem frete (entrega digital)';
     } else if (_frete == 0) {
       textoFrete = 'Grátis';
     } else {
@@ -201,8 +236,12 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text('${item.quantidade}× ${item.titulo}',
-                        maxLines: 2, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                        item.ehDigital
+                            ? '${item.tipo} · ${item.titulo}'
+                            : '${item.quantidade}× ${item.titulo}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis),
                   ),
                   const SizedBox(width: 8),
                   Text(formatarPreco(item.subtotal)),
@@ -216,6 +255,79 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
           _linha('Total', formatarPreco(_total), destaque: true),
         ],
       ),
+    );
+  }
+
+  Widget _vantagemDigital(IconData icone, String texto) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icone, size: 18, color: const Color(0xFF007600)),
+          const SizedBox(width: 8),
+          Expanded(child: Text(texto, style: const TextStyle(fontSize: 13))),
+        ],
+      ),
+    );
+  }
+
+  // Entrega do produto digital: no lugar do endereço
+  Widget _blocoEntregaDigital() {
+    final email = usuarioLogado.value?.email ?? '';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _secao('Entrega digital'),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE8F5E9),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            children: [
+              _vantagemDigital(Icons.bolt,
+                  'Liberação imediata na sua biblioteca, assim que o pagamento for aprovado.'),
+              _vantagemDigital(Icons.local_shipping_outlined,
+                  'Sem frete e sem endereço de entrega.'),
+              _vantagemDigital(Icons.receipt_long_outlined,
+                  'O comprovante fica em "Meus pedidos" (conta $email).'),
+              _vantagemDigital(Icons.verified_user_outlined,
+                  'Limite de 1 licença por conta: cada item digital só pode ser comprado uma vez.'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Termos da licença (só aparece se tem item digital)
+  Widget _blocoTermos() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CheckboxListTile(
+          value: _aceitouTermos,
+          onChanged: (valor) => setState(() {
+            _aceitouTermos = valor ?? false;
+            if (_aceitouTermos) _erroTermos = false;
+          }),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+          activeColor: Cores.legitimo,
+          title: const Text(
+            'Li e aceito: a licença é de uso pessoal e intransferível. '
+            'Não posso copiar, revender nem compartilhar o arquivo.',
+            style: TextStyle(fontSize: 13),
+          ),
+        ),
+        if (_erroTermos)
+          const Text('Aceite os termos para continuar.',
+              style: TextStyle(color: Colors.red, fontSize: 12)),
+      ],
     );
   }
 
@@ -418,7 +530,8 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
           backgroundColor: Cores.legitimo,
           foregroundColor: Colors.white,
           surfaceTintColor: Colors.transparent,
-          title: const Text('Finalizar compra', style: TextStyle(fontSize: 18)),
+          title: Text(_soDigital ? 'Comprar item digital' : 'Finalizar compra',
+              style: const TextStyle(fontSize: 18)),
         ),
         body: Form(
           key: _form,
@@ -453,6 +566,7 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
               _resumo(),
 
               if (_precisaEndereco) _blocoEndereco(),
+              if (_temDigital) _blocoEntregaDigital(),
 
               _secao('Pagamento'),
               SizedBox(
@@ -477,6 +591,11 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
               ),
               const SizedBox(height: 16),
               if (cartao) _blocoCartao() else _blocoPix(),
+
+              if (_temDigital) ...[
+                const SizedBox(height: 12),
+                _blocoTermos(),
+              ],
 
               const SizedBox(height: 20),
               SizedBox(
@@ -503,7 +622,9 @@ class _TelaFinalizarCompraState extends State<TelaFinalizarCompra> {
                           ],
                         )
                       : Text(cartao
-                          ? 'Pagar ${formatarPreco(_total)}'
+                          ? (_soDigital
+                              ? 'Pagar ${formatarPreco(_total)} e liberar acesso'
+                              : 'Pagar ${formatarPreco(_total)}')
                           : 'Já fiz o Pix (simular)'),
                 ),
               ),
@@ -523,6 +644,9 @@ class TelaPedidoConfirmado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final soDigital = pedido.soDigital;
+    final temDigital = pedido.itens.any((i) => i.ehDigital);
+
     return Theme(
       data: temaLivraria(),
       child: Scaffold(
@@ -572,6 +696,28 @@ class TelaPedidoConfirmado extends StatelessWidget {
                 ],
               ),
             ),
+            if (temDigital) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE8F5E9),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.collections_bookmark_outlined,
+                        color: Color(0xFF007600)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(soDigital
+                          ? 'Seu item já está liberado na biblioteca.'
+                          : 'Os itens digitais deste pedido já estão liberados na biblioteca.'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 8),
             const Text(
               'Compra simulada: nenhum valor foi cobrado.',
@@ -586,14 +732,17 @@ class TelaPedidoConfirmado extends StatelessWidget {
                   final navegador = Navigator.of(context);
                   navegador.popUntil((rota) => rota.isFirst);
                   navegador.push(MaterialPageRoute(
-                      builder: (_) => const TelaMeusPedidos()));
+                      builder: (_) => soDigital
+                          ? const TelaBiblioteca()
+                          : const TelaMeusPedidos()));
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Cores.legitimo,
                   foregroundColor: Colors.white,
                   shape: const StadiumBorder(),
                 ),
-                child: const Text('Ver meus pedidos'),
+                child: Text(
+                    soDigital ? 'Ir para minha biblioteca' : 'Ver meus pedidos'),
               ),
             ),
             const SizedBox(height: 10),

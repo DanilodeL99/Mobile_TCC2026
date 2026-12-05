@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../acesso.dart';
 import '../cores.dart';
 import '../sessao.dart';
+import 'tela_dashboard_admin.dart';
 import 'tela_gerenciar_livros.dart';
 import 'tela_gerenciar_usuarios.dart';
 import 'tela_meus_pedidos.dart';
@@ -87,9 +88,16 @@ class TelaPainelAdmin extends StatelessWidget {
                 const SizedBox(height: 16),
                 _opcao(
                   context,
+                  icone: Icons.dashboard_outlined,
+                  titulo: 'Dashboard',
+                  texto: 'Vendas, pedidos, livros e usuários em um só lugar.',
+                  destino: const TelaDashboardAdmin(),
+                ),
+                _opcao(
+                  context,
                   icone: Icons.menu_book_outlined,
-                  titulo: 'Livros',
-                  texto: 'Cadastrar, editar e excluir livros da livraria.',
+                  titulo: 'Livros, e-books e audiolivros',
+                  texto: 'Cadastrar, editar e excluir os produtos da livraria.',
                   destino: const TelaGerenciarLivros(),
                 ),
                 _opcao(

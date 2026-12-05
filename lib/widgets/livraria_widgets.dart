@@ -3,6 +3,45 @@ import '../modelos/livro.dart';
 import '../telas/tela_compra.dart';
 import 'capa_livro.dart';
 
+// Ícone de cada tipo de produto
+IconData iconeDoTipo(String tipo) {
+  if (tipo == 'E-book') return Icons.tablet_android;
+  if (tipo == 'Audiolivro') return Icons.headphones;
+  return Icons.menu_book_outlined;
+}
+
+// Etiqueta escura que aparece em cima da capa dos produtos digitais
+class EtiquetaTipo extends StatelessWidget {
+  final String tipo;
+  const EtiquetaTipo({super.key, required this.tipo});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      decoration: BoxDecoration(
+        color: Colors.black87,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(iconeDoTipo(tipo), size: 12, color: Colors.white),
+          const SizedBox(width: 4),
+          Text(
+            tipo == 'Audiolivro' ? 'ÁUDIO' : 'E-BOOK',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class TituloLivraria extends StatelessWidget {
   final String texto;
   const TituloLivraria({super.key, required this.texto});
@@ -47,7 +86,18 @@ class CardLivro extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CapaLivro(url: livro.capa, altura: 170, largura: double.infinity),
+            Stack(
+              children: [
+                CapaLivro(
+                    url: livro.capa, altura: 170, largura: double.infinity),
+                if (livro.ehDigital)
+                  Positioned(
+                    left: 6,
+                    top: 6,
+                    child: EtiquetaTipo(tipo: livro.tipo),
+                  ),
+              ],
+            ),
             const SizedBox(height: 6),
             Text(
               livro.titulo,
@@ -133,7 +183,8 @@ class ItemResultadoBusca extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${livro.tipo} · ${livro.categoria}',
+                    '${livro.tipo} · ${livro.tagsTexto}'
+                    '${livro.ehDigital ? ' · entrega imediata' : ''}',
                     style: const TextStyle(color: Colors.grey, fontSize: 12),
                   ),
                   const SizedBox(height: 6),

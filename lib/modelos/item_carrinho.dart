@@ -22,7 +22,7 @@ class ItemCarrinho {
     required this.quantidade,
   });
 
-  bool get ehDigital => tipo == 'E-book';
+  bool get ehDigital => tipoEhDigital(tipo); 
   double get subtotal => preco * quantidade;
 
   factory ItemCarrinho.deLivro(Livro livro, {int quantidade = 1}) {
